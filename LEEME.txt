@@ -1,0 +1,12 @@
+LA PANDILLA DE PAPEL — WEB COMPLETA
+
+1. Descomprime este archivo ZIP.
+2. Sube index.html, styles.css, app.js y la carpeta assets (con todo su contenido) a la carpeta pública de tu alojamiento (por ejemplo, public_html, htdocs o www).
+3. El archivo index.html debe quedar en la raíz de la carpeta pública.
+4. Abre tu dominio y comprueba la navegación, las imágenes y los vídeos.
+
+No necesitas instalar un gestor de contenidos, dependencias ni compilar el código. Es una web estática que funciona con HTML, CSS y JavaScript, con fuentes e ilustraciones locales.
+Los vídeos se reproducen desde YouTube y los enlaces de compra se abren en Amazon. Requieren conexión a Internet. La voz opcional utiliza la síntesis de voz del navegador, si es compatible.
+Si pruebas la web localmente, puedes abrir index.html para ver el diseño; el alojamiento con HTTPS es el entorno adecuado para comprobar la reproducción de YouTube.
+
+Colección de Liza Mars.
