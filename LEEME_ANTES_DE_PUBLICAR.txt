@@ -1,0 +1,26 @@
+LA PANDILLA DE PAPEL — WEB EN CUATRO IDIOMAS
+=============================================
+
+1. INSTALACIÓN
+Descomprime el ZIP y sube su contenido completo a la carpeta pública del alojamiento.
+Conserva las carpetas assets, en, fr y zh.
+El dominio configurado es https://www.lapandilladepapel.com/; si la URL final fuera distinta, cambia las URLs absolutas de metadatos, sitemap.xml, robots.txt y JSON-LD.
+El selector de idiomas está disponible en todas las páginas. ES = español, EN = inglés, FR = francés, ZH/中文 = chino simplificado. No requiere WordPress ni compilación.
+Los libros y vídeos siguen siendo los originales en español; la interfaz, el texto, los controles y los saludos están traducidos. YouTube/Amazon pueden no estar disponibles en algunas regiones. Las voces de saludo dependen de la compatibilidad del navegador y las voces instaladas.
+
+2. IMPORTANTE: AVISO LEGAL Y PRIVACIDAD
+Se han incluido versiones en los cuatro idiomas. Antes de publicar completa y revisa los datos identificativos del titular (nombre/razón social, NIF cuando proceda, domicilio, correo de privacidad, proveedor de alojamiento) y revisa las bases jurídicas, plazos de conservación, proveedores y transferencias que correspondan a tu alojamiento. Edita el bloque legal de site-config.js y, para que la información también aparezca sin JavaScript y en buscadores, sustituye los campos entre corchetes de las cuatro páginas legal.html. No se ha vinculado públicamente a Liza Mars con otra identidad sin autorización.
+Los textos son una base adaptada al funcionamiento de esta web, no una certificación de cumplimiento jurídico. Dado que se dirige a niños pequeños, es importante revisar RGPD/LOPDGDD, normativa de cookies, y COPPA si la web está dirigida a público infantil de EE. UU. No se piden datos de los niños ni hay registros, formularios o anuncios. Los enlaces a Amazon y YouTube remiten a terceros; el reproductor de YouTube solo se carga tras una acción afirmativa y confirmación de acompañamiento adulto.
+
+3. GOOGLE ANALYTICS 4
+La integración está preparada pero INACTIVA. El código publicado en mariazabay.com consultado no contiene un ID de medición; la plantilla estaba vacía. En miseria.mariazabay.com no se encontró el ID en su HTML público y la ruta de consentimiento devolvió 404.
+Crear/revisar una propiedad (preferiblemente independiente) o flujo de datos web en analytics.google.com. El ID de medición se encuentra en Administrar > Flujos de datos > Web, con formato G-XXXXXXXXXX. Un correo de cuenta de Google NO es el ID de Analytics.
+Antes de activarlo: revisar las obligaciones de privacidad de menores según jurisdicción, completar los datos legales, comprobar términos y transferencias, configurar la retención, desactivar Google Signals, personalización de anuncios, medición mejorada no necesaria y vinculaciones publicitarias. Después, solo si procede legalmente, editar site-config.js: measurementId y analyticsEnabled. No se carga ningún script de Analytics hasta que una persona adulta abre las preferencias del pie de página y acepta expresamente la medición. La autorización positiva se limita a esa página para no rastrear al cambiar de visitante en un dispositivo compartido. No utiliza datos de publicidad ni identificadores de usuarios; el alcance de estadísticas es por ello deliberadamente limitado. No es una verificación de edad o de consentimiento parental conforme a COPPA.
+Las funciones de medición, retención y cookies deben revisarse conforme a la configuración real de la propiedad; el texto legal debe actualizarse cuando se habilite. Las estadísticas no mejoran el posicionamiento orgánico por sí mismas.
+
+4. VISTA AL COMPARTIR
+Se ha configurado Open Graph y Twitter Card, con Ari (el pajarito azul de la identidad original) como imagen local de 800 × 800. Una vez subida la web, abre https://www.lapandilladepapel.com/assets/pandilla-social-v2.png y comprueba que es accesible públicamente. Los servicios de mensajería son los que generan la vista previa y pueden mantener una copia antigua: compartir de nuevo tras refrescar su caché. Los metadatos son estáticos, sin depender de JavaScript.
+
+5. POSICIONAMIENTO SEO
+Títulos y descripciones específicos, páginas independientes, canonicals, etiquetas hreflang, datos estructurados de los dos libros, robots.txt y sitemap.xml. La información sobre edades es real: actualmente 2–4 años y la vocación de colección hasta 8–9 años. No se han inventado ediciones traducidas ni reseñas.
+En Google Search Console añade y verifica tu dominio (propiedad Dominio mediante registro DNS o prefijo de URL). Envía https://www.lapandilladepapel.com/sitemap.xml y solicita inspección/indexación de la portada y de /en/, /fr/ y /zh/. Verifica las URLs canónicas reales. No existe garantía de posicionarse primero. Para crecer en búsquedas genéricas, publica novedades y fichas individuales de cada libro a medida que aparezcan, con ilustraciones, textos y datos propios.

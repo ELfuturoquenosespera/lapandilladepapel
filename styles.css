@@ -396,3 +396,45 @@ footer{background:#ffe69b;color:#193d55;border-top:3px solid #fff}
 @keyframes roam-mobile-ari{0%,100%{left:64%;top:32%;transform:rotate(-7deg)}30%{left:33%;top:34%;transform:rotate(-11deg)}55%{left:4%;top:40%;transform:rotate(5deg)}80%{left:37%;top:28%;transform:rotate(9deg)}}
 @media(prefers-reduced-motion:reduce){.world-hero .puppet.ari{animation:none!important;left:80%}.world-hero .puppet{animation:none!important}}
 @media(prefers-reduced-motion:reduce) and (max-width:800px){.world-hero .puppet.ari{left:72%}}
+
+/* Language selector, privacy and translated layouts */
+.language-bar{background:#ffefb6;border-bottom:1px solid #e6cd79;padding:4px 0}
+.lang-inner{display:flex;justify-content:flex-end;align-items:center;gap:7px;min-height:32px}
+.lang-inner a{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid #ddc47b;background:#fff9de;border-radius:20px;min-width:60px;padding:3px 11px;font-size:13px;font-weight:800;line-height:1.55}
+.lang-inner a[aria-current=page]{background:#08796e;border-color:#08796e;color:#fff}
+.lang-inner a:hover{box-shadow:0 2px 6px #173b5430}
+.lang-flag{font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif;font-size:16px;line-height:1}
+html{scroll-padding-top:126px}
+.section-heading .language-note{font-size:14px;color:#516671;max-width:660px;margin:12px auto 0}
+.legal-links{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px 24px;margin-top:18px;font-size:14px}
+.legal-links a,.legal-links button{color:white;text-decoration:underline;text-underline-offset:4px}
+.legal-links button{border:0;background:transparent;padding:0}
+.legal-page{background:#fffaf0}
+.legal-page main{background:#fffaf0;max-width:920px;padding:40px 18px 70px}
+.legal-main h1{font-size:clamp(28px,5vw,43px);line-height:1.15}
+.legal-main section{border-top:1px solid #dccfb8;padding:22px 0}
+.legal-main h2{line-height:1.2}
+.legal-main p{line-height:1.7}
+.legal-header{display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:15px}
+.legal-header .brand-logo{width:160px!important}
+.privacy-dialog{width:min(580px,94vw);max-height:85vh;overflow:auto;padding:25px}
+.privacy-dialog h2{font-size:25px;margin:0 0 12px;line-height:1.2}
+.privacy-dialog p{font-size:16px;margin:0 0 15px}
+.privacy-dialog .privacy-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.privacy-dialog .privacy-actions button{flex:1;background:#fff;border:2px solid #08796e;color:#173b54;font-weight:800;padding:11px 15px;border-radius:12px;min-height:44px}
+.privacy-dialog .privacy-actions button:hover{background:#e5f7ea}
+.privacy-dialog .adult-check{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.privacy-dialog input{width:19px;height:19px;flex-shrink:0;margin-top:3px}
+.privacy-dialog a{text-decoration:underline;color:#08776b}
+html[lang=zh-Hans] body{font-family:Nunito,"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",Arial,sans-serif;letter-spacing:normal}
+html[lang=zh-Hans] h2,html[lang=zh-Hans] h3{letter-spacing:normal}
+@media(max-width:1100px){
+ .site-header .header-inner{height:66px}
+ .site-header .menu-button{display:flex;align-items:center;gap:7px;border:2px solid #fff;background:#fff7d1;border-radius:10px;padding:7px 10px;margin-left:auto;font-weight:800;color:#173b54}
+ .site-header .header-inner nav{display:none;position:absolute;inset:auto 0 auto;top:104px;flex-direction:column;align-items:stretch;border-radius:0;padding:12px 18px;background:#fff3c8;box-shadow:0 12px 20px #173b5415}
+ .site-header .header-inner nav.open{display:flex}
+ .site-header .header-inner nav a{padding:10px 15px}
+ .site-header .sound-button{font-size:0;padding:8px 11px}
+ .site-header .sound-symbol{font-size:24px}
+}
+@media(max-width:540px){.lang-inner{justify-content:center;gap:6px;min-height:32px}.lang-inner a{padding:3px 9px;min-width:56px}.legal-header .brand-logo{width:105px!important}.legal-header .button{font-size:13px;padding:8px 12px}.legal-links{gap:9px 16px}.section-heading .language-note{font-size:13px}}
