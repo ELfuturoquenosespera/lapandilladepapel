@@ -1,0 +1,55 @@
+/* La escena es el tablero: una sola ilustración ampliada bajo la lupa. */
+#misiones .quest-heading p{max-width:780px;font-size:clamp(1.13rem,2.25vw,1.52rem);line-height:1.36;font-weight:760;color:#254d46}
+#misiones .mission-task-text #mission-prompt{font-size:clamp(1.05rem,2vw,1.35rem)}
+.mission-stage[data-chapter="search"],.mission-stage[data-chapter="tracks"]{aspect-ratio:1.77;min-height:0;background-image:url('assets/jardin-misterio.png');background-size:100% 100%;background-position:center;cursor:default}
+.mission-stage[data-chapter="search"]:after,.mission-stage[data-chapter="tracks"]:after{background:none}
+.mission-stage[data-chapter="search"] .mission-hero{left:1%;bottom:3%;width:30%;max-width:330px;clip-path:polygon(0 0,100% 0,100% 39%,74% 39%,72% 43%,69% 47%,64% 51%,60% 54%,56% 56%,58% 58%,63% 59%,65% 62%,65% 65%,63% 68%,59% 71%,55% 72%,54% 76%,72% 88%,76% 100%,0 100%)}
+.mission-stage[data-chapter="search"] .mission-fox{width:13%;left:40%;bottom:1%}
+.mission-stage[data-chapter="search"][data-found="true"] .mission-fox{display:none}
+.mission-stage[data-chapter="tracks"] .mission-hero{display:none}
+.mission-search{touch-action:pan-y;cursor:default}
+.mission-search.is-picked{touch-action:none;cursor:crosshair}
+.mission-search .mission-lens{width:clamp(155px,22%,245px);height:auto;aspect-ratio:1;pointer-events:auto!important;padding:0;cursor:grab;touch-action:none;animation:none;transition:none;overflow:visible;border:clamp(7px,1vw,11px) solid #d4473e;background:#89caae}
+.mission-search .mission-lens:active,.mission-search .mission-lens.is-dragging{cursor:grabbing}
+.mission-search .mission-lens:after{width:17%;height:44%;left:14%;top:80%;rotate:38deg;z-index:-1;pointer-events:none}
+.mission-search .mission-lens-view{display:block;position:absolute;inset:0;pointer-events:none;opacity:1;background-image:url('assets/jardin-misterio.png');background-repeat:no-repeat;overflow:hidden}
+.mission-search .mission-lens-view .mission-hidden-star{font-size:clamp(33px,6vw,65px);color:#fff3a0;text-shadow:0 2px 0 #d29320,0 0 7px #fff5c3,0 0 18px #f7c841;animation:mission-star-shine 1.6s ease-in-out infinite}
+.mission-search .mission-pickup-hint{position:absolute;z-index:4;display:block;left:63%;bottom:100%;margin-bottom:13px;transform:translateX(-50%);white-space:nowrap;letter-spacing:0;padding:8px 13px;border:2px solid #fff9ce;border-radius:15px;background:#a82d35;box-shadow:0 3px 7px #24372f6b;color:white;opacity:1;font-size:clamp(.85rem,1.75vw,1.1rem);text-shadow:none;font-weight:900;line-height:1.12;pointer-events:none;animation:pickup-pulse 1.7s ease-in-out infinite}
+.mission-pickup-hint::after{content:'';position:absolute;left:40%;top:100%;border:10px solid transparent;border-top-color:#a82d35}
+.mission-search .mission-pickup-hint[hidden]{display:none}
+@keyframes pickup-pulse{50%{transform:translate(-50%,-6px);box-shadow:0 4px 13px #fff3a8}}
+.mission-trail{position:absolute;inset:0;z-index:5;pointer-events:none;touch-action:none}
+.mission-trail[hidden]{display:none!important}
+.mission-stage[data-chapter="search"] .mission-trail{z-index:11}
+.trail-footprint{position:absolute;left:var(--tx);top:var(--ty);transform:translate(-50%,-50%);width:clamp(48px,8%,82px);aspect-ratio:1;padding:0;border:0;border-radius:50%;background:none;display:grid;place-items:center;pointer-events:auto;touch-action:none;isolation:isolate}
+.trail-footprint span{width:70%;height:78%;display:block;background:linear-gradient(145deg,#4a3424e3,#6b4c29d9 55%,#7f6334d2);clip-path:polygon(47% 0,59% 28%,71% 13%,70% 41%,98% 32%,81% 58%,65% 66%,61% 90%,48% 100%,38% 89%,37% 66%,18% 56%,0 34%,29% 42%,28% 14%,41% 29%);transform:rotate(var(--rot));opacity:.86;pointer-events:none;filter:drop-shadow(0 0 2px #5c3714)}
+.trail-footprint.current{background:radial-gradient(ellipse,#ffe38bb3 5%,#fff19c82 42%,transparent 72%);animation:trail-glow 1.5s ease-in-out infinite}
+.trail-footprint.current span{background:#634327;opacity:1}
+.trail-footprint.done span{background:#fada72;opacity:1}
+.trail-footprint.done{background:radial-gradient(ellipse,#fff5b68c,transparent 71%)}
+@keyframes trail-glow{50%{background-color:#ffe69b45;box-shadow:0 0 13px 3px #ffe38daa}}
+@media(max-width:760px){
+ .mission-stage[data-chapter="search"],.mission-stage[data-chapter="tracks"]{aspect-ratio:1.45;min-height:0}
+ .mission-stage[data-chapter="search"] .mission-hero{width:46%;bottom:4%;left:0}
+ .mission-stage[data-chapter="search"] .mission-fox{left:48%;width:24%;bottom:1%}
+ .mission-search .mission-lens{width:clamp(112px,35%,175px);border-width:7px}
+ .mission-search .mission-pickup-hint{font-size:.87rem;padding:6px 9px;margin-bottom:12px}
+ .trail-footprint{width:clamp(44px,14%,58px)}
+ #misiones .mission-footer{min-height:74px}
+}
+@media(prefers-reduced-motion:reduce){.mission-search .mission-pickup-hint,.trail-footprint.current{animation:none!important}}
+.paused .mission-pickup-hint,.paused .trail-footprint.current{animation-play-state:paused!important}
+/* La lupa se sitúa junto a la mano, a la derecha y por debajo de la cara. */
+.mission-search .mission-lens:after{width:17%;height:34%;left:0;top:43%;rotate:110deg}
+.mission-search .mission-pickup-hint{left:69%}
+.mission-stage[data-chapter="search"] .mission-fox{left:49%}
+.mission-stage[data-chapter="search"][data-found="false"] .mission-trail{z-index:1}
+.mission-stage[data-chapter="search"][data-found="false"] .mission-decor{z-index:2}
+.mission-stage[data-chapter="search"][data-found="false"] .trail-footprint{pointer-events:none;opacity:1;cursor:default}
+.mission-stage[data-chapter="search"][data-found="false"] .trail-footprint.current{background:none;box-shadow:none;animation:none}
+.trail-footprint span,.mission-search .lens-track{background:linear-gradient(150deg,#422719,#79512e 64%,#8f6235);filter:drop-shadow(0 1px 1px #54371799);opacity:.94;clip-path:polygon(47% 0,59% 28%,71% 13%,70% 41%,98% 32%,81% 58%,65% 66%,61% 90%,48% 100%,38% 89%,37% 66%,18% 56%,0 34%,29% 42%,28% 14%,41% 29%)}
+.mission-search .lens-track{display:block;position:absolute;transform:translate(-50%,-50%) rotate(var(--rot));z-index:0;pointer-events:none}
+.mission-search .lens-track[hidden]{display:none}
+.trail-footprint.done span{background:#fada72;opacity:1}
+.trail-footprint.current span{background:#634327;opacity:1}
+.mission-search .mission-lens-view .mission-hidden-star{font-size:clamp(35px,6.6vw,73px);color:#ffe66c;filter:drop-shadow(0 0 7px #fff3ac);text-shadow:0 2px 0 #9c691d,0 0 6px #fffbe3,0 0 14px #f7c841;z-index:1}

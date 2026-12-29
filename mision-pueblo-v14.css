@@ -1,0 +1,65 @@
+/* A reliable, generous garden play surface, usable both with a tap and a drag. */
+#mission-search{touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}
+#mission-search .mission-lens{cursor:grab;touch-action:none;pointer-events:auto!important}
+#mission-search .mission-lens.is-dragging{cursor:grabbing}
+#mission-search.is-found .mission-lens{cursor:default}
+#mission-search.is-found .mission-lens-view .mission-hidden-star{font-size:clamp(54px,8vw,100px);opacity:1;color:#ffe46b;filter:drop-shadow(0 0 8px #fff3a2);text-shadow:0 3px 0 #b37a22,0 0 18px #ffed90}
+#mission-search.is-found .mission-lens{box-shadow:0 0 0 3px #f4c754,0 0 28px 8px #ffe987}
+#mission-search[hidden],#mission-choices[hidden],#mission-door[hidden]{display:none!important}
+#mission-trail .trail-footprint{min-width:44px;min-height:44px;touch-action:none}
+#mission-trail .trail-footprint.current{background:radial-gradient(ellipse,#ffe38bb3 5%,#fff19c82 42%,transparent 72%);box-shadow:0 0 10px 4px #ffe1a0}
+#mission-stage[data-chapter="search"][data-found="false"] #mission-trail .trail-footprint.current{background:none;box-shadow:none}
+#mission-trail .trail-footprint.done span{background:#ffde62;filter:drop-shadow(0 0 3px #754b20)}
+/* Place discovery: picture first, direct touch targets, and equally clear large controls. */
+.v-place-dialog{width:min(650px,calc(100% - 22px));border:2px solid #e8ce88;border-radius:26px;background:#fffaf0;color:#254d46}
+.v-place-dialog .dialog-top{padding:10px 16px;gap:12px;background:#fffae8}
+.v-place-dialog .dialog-top h2{font-size:clamp(1.3rem,3.8vw,2rem);line-height:1.15;margin:0}
+.v-place-dialog .close{flex:none}
+.v-place-content{padding:10px 18px 17px}
+#v-place-instruction{max-width:510px;margin:0 auto 10px;font-weight:750;font-size:clamp(1.02rem,2vw,1.19rem);line-height:1.3;text-align:center}
+.v-place-scene{position:relative;width:min(100%,385px);aspect-ratio:1;margin:0 auto;border-radius:20px;overflow:hidden;border:2px solid #e8d2a3;box-shadow:0 4px 12px #253c3026;isolation:isolate;background:#fbebc4}
+.v-place-art{position:absolute;inset:0;background:url('assets/pueblo-lugares.png') 0% 50%/200% 100% no-repeat;z-index:0}
+.v-place-scene[data-place=taller] .v-place-art{background-position:100% 50%}
+.v-place-scene[data-place=ramas] .v-place-art{background:radial-gradient(ellipse at 42% 32%,#40588c,#171c47 66%,#101630);background-size:100% 100%}
+.v-place-actions{position:absolute;inset:0;pointer-events:none;z-index:2}
+.v-place-hotspot{position:absolute;left:var(--px);top:var(--py);transform:translate(-50%,-50%);pointer-events:auto;border:2px solid #fff9d7;border-radius:999px;min-width:65px;min-height:44px;background:#fff8dfef;color:#284f3d;box-shadow:0 0 0 4px #ffec91a1,0 4px 8px #14332455;padding:7px 10px;font-size:clamp(.77rem,1.9vw,.98rem);font-weight:850;line-height:1.15;text-align:center;cursor:pointer;transition:scale .18s,background .18s}
+.v-place-hotspot:hover,.v-place-hotspot:focus-visible{scale:1.08;background:#fff3b7}
+.v-place-hotspot.done{background:#e5f6be;border-color:#76a656;box-shadow:0 0 15px #fff2a1}
+.v-place-hotspot.done:after{content:' ✓'}
+.v-place-scene[data-place=taller] .v-place-hotspot{top:80%}
+.v-place-scene[data-place=ramas] .v-place-hotspot{border:2px dashed #c5d3ffd9;background:#21325b8c;color:#ffe5a0;font-size:clamp(40px,10vw,64px);line-height:1;width:24%;min-width:0;aspect-ratio:1;padding:0;box-shadow:0 0 14px #ffe3a26b;border-radius:50%;text-shadow:0 0 8px #f7d87e}
+.v-place-scene[data-place=ramas] .v-place-hotspot.done{border-style:solid;background:#ffcf5a2c;color:#ffed75;box-shadow:0 0 28px #ffe968;text-shadow:0 0 12px #fff1b1}
+.v-place-scene[data-place=ramas] .v-place-hotspot.done:after{content:none}
+.v-sky-dot{position:absolute;width:3px;height:3px;border-radius:50%;left:var(--sx);top:var(--sy);background:#fffadd;box-shadow:0 0 5px #ffeec0;animation:place-twinkle 2.6s ease-in-out infinite;animation-delay:var(--sd)}
+.v-sky-dot:nth-child(4n){width:5px;height:5px}
+.v-place-moon{position:absolute;left:7%;top:4%;font-size:clamp(35px,8vw,60px);color:#fff3bd;filter:drop-shadow(0 0 8px #ffe0aa)}
+.v-place-constellation{position:absolute;left:var(--lx);top:var(--ly);width:var(--ll);height:3px;background:#ffe993;box-shadow:0 0 8px #ffe375;transform:rotate(var(--la));transform-origin:left center;opacity:0;transition:opacity .5s}
+.v-place-scene.complete .v-place-constellation{opacity:.95}
+@keyframes place-twinkle{0%,100%{opacity:.55}50%{opacity:1}}
+.v-place-effect{position:absolute;z-index:3;left:var(--ex);top:var(--ey);transform:translate(-50%,-50%);font-size:clamp(42px,8vw,72px);line-height:1;text-shadow:0 0 12px #fff4b2;pointer-events:none;opacity:0}
+.v-place-effect[hidden]{display:none!important}
+.v-place-effect.pop{animation:place-pop 1s ease-out both}
+@keyframes place-pop{0%{transform:translate(-50%,-50%) scale(.6);opacity:.2}32%{transform:translate(-50%,-95%) scale(1.2);opacity:1}78%{opacity:1}100%{transform:translate(-50%,-160%) scale(.9);opacity:0}}
+.v-place-controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:11px 0 0}
+.v-place-choice{border:2px solid #b5cda9;background:#f4f8e9;min-height:46px;color:#365b42;padding:8px 13px;border-radius:14px;font-weight:780;line-height:1.15;cursor:pointer;flex:1 1 115px;max-width:200px}
+.v-place-choice.done{background:#dff0b9;border-color:#7da35f}
+.v-place-choice.done:after{content:' ✓'}
+.v-place-feedback{margin:9px auto 0;max-width:510px;min-height:1.4em;font-size:1.07rem;line-height:1.35;color:#3c6348;font-weight:800;text-align:center}
+.v-place-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+#v-place-count{font-size:.98rem;font-weight:750;color:#5e684f}
+.v-place-bottom .btn{min-height:44px;font-size:.95rem;line-height:1.1;text-align:center}
+.v-place-progress{text-align:center;margin:10px auto 2px;color:#325945;font-weight:750;font-size:1rem}
+@media(max-width:600px){.v-place-content{padding:8px 10px 12px}.v-place-scene{width:min(100%,340px)}.v-place-dialog .dialog-top{padding:8px 11px}.v-place-controls{gap:5px}.v-place-choice{flex-basis:86px;font-size:.88rem;padding:6px 5px}.v-place-bottom .btn{font-size:.85rem;padding:9px 10px}.v-place-feedback{font-size:1rem}.v-place-count{font-size:.9rem}.v-place-hotspot{padding:7px 8px;min-width:52px}}
+@media(prefers-reduced-motion:reduce){.v-sky-dot,.v-place-effect.pop{animation-play-state:paused!important}.v-place-effect.pop{opacity:1;transform:translate(-50%,-110%)}}
+/* The treasure jumps out of the glass, then settles back into it. */
+.mission-celebration{position:absolute;width:0;height:0;pointer-events:none;z-index:14}
+.mission-celebration[hidden]{display:none!important}
+.mission-jump-star{position:absolute;left:0;top:0;display:block;font:900 clamp(60px,10vw,110px)/1 Arial,sans-serif;color:#ffe45c;text-shadow:0 3px 0 #b98220,0 0 12px #fff9b8,0 0 35px #ffd65a;opacity:0;transform:translate(-50%,-50%)}
+.mission-celebration.jump .mission-jump-star{animation:treasure-jump 1.65s cubic-bezier(.27,.75,.32,1) both}
+.mission-sparkles{position:absolute;inset:0}
+.mission-spark{position:absolute;left:0;top:0;display:block;color:#fff4ab;font:900 27px/1 Arial,sans-serif;filter:drop-shadow(0 0 6px #ffd44e);opacity:0;transform:translate(-50%,-50%)}
+.mission-celebration.jump .mission-spark{animation:treasure-spark 1.4s ease-out both;animation-delay:var(--delay)}
+@keyframes treasure-jump{0%{opacity:0;transform:translate(-50%,-50%) scale(.75)}17%{opacity:1}37%{opacity:1;transform:translate(-50%,calc(-50% - 87px)) scale(1.34) rotate(15deg)}62%{opacity:1;transform:translate(-50%,calc(-50% - 13px)) scale(1.08) rotate(-8deg)}80%{opacity:1;transform:translate(-50%,calc(-50% - 38px)) scale(1.14) rotate(6deg)}100%{opacity:0;transform:translate(-50%,-50%) scale(.86)}}
+@keyframes treasure-spark{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}22%{opacity:1}68%{opacity:1;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy) - 48px)) scale(1)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy) - 64px)) scale(.35)}}
+@media(max-width:600px){.mission-spark{font-size:20px}@keyframes treasure-jump{0%{opacity:0;transform:translate(-50%,-50%) scale(.75)}37%{opacity:1;transform:translate(-50%,calc(-50% - 55px)) scale(1.15)}72%{opacity:1;transform:translate(-50%,calc(-50% - 22px)) scale(1.07)}100%{opacity:0;transform:translate(-50%,-50%) scale(.86)}}}
+@media(prefers-reduced-motion:reduce){.mission-celebration.jump .mission-jump-star,.mission-celebration.jump .mission-spark{animation:none!important}.mission-celebration.jump .mission-spark{opacity:.9;transform:translate(calc(-50% + var(--dx)*.45),calc(-50% + var(--dy)*.45))}}

@@ -1,140 +1,154 @@
-const names={
-  nilo:{name:'Nilo',message:'¡Hola! Soy Nilo. ¿Qué descubrimos hoy?'},
-  ari:{name:'Ari',message:'¡Pío, pío! Soy Ari. ¡Vamos a volar!'},
-  lua:{name:'Lúa',message:'¡Hola! Soy Lúa. Me encanta compartir.'},
-  pipo:{name:'Pipo',message:'¡Hola! Soy Pipo. Vamos poquito a poquito.'},
-  tilo:{name:'Tilo',message:'¡Hola! Soy Tilo. ¿Jugamos juntos?'},
-  mima:{name:'Mima',message:'¡Hola! Soy Mima. Mira qué bonita es la naturaleza.'}
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const people={
+ elias:{name:'Elías',say:'¡Hola! Soy Elías. ¡Tengo una misión! Una pista diminuta puede resolver un misterio gigante.'},
+ elvira:{name:'Elvira',say:'¡Soy Elvira! Dos pares de ojos ven más que uno. ¿Me ayudas a buscar lo que nadie ha visto?'},
+ madrina:{name:'La madrina',say:'Las preguntas son llaves: abren puertas que antes no veíamos. ¿Qué te gustaría descubrir?'},
+ nilo:{name:'Nilo',kind:'El zorro curioso',color:'#ffe5c4',say:'¡Soy Nilo! Las huellas son mensajes que no necesitan palabras. ¿Quién pasó por aquí?'},
+ ari:{name:'Ari',kind:'El pájaro soñador',color:'#d9effc',say:'¡Soy Ari! Desde el cielo el mismo camino parece otro. ¡A veces hay que mirar desde otro lugar!'},
+ lua:{name:'Lúa',kind:'La coneja cariñosa',color:'#fce0ef',say:'¡Soy Lúa! Si compartimos lo que encontramos, descubrimos más cosas juntos.'},
+ pipo:{name:'Pipo',kind:'El erizo paciente',color:'#f8dfc7',say:'¡Soy Pipo! Si algo se enreda, tirar más fuerte no siempre lo arregla. Probemos otra idea.'},
+ tilo:{name:'Tilo',kind:'El oso alegre',color:'#fff1bc',say:'¡Soy Tilo! Un gesto pequeño puede ayudar muchísimo a un amigo. ¡Hasta tú puedes hacerlo!'},
+ mima:{name:'Mima',kind:'La tortuga observadora',color:'#e4f4c9',say:'¡Soy Mima! Si vamos despacio, vemos cosas que otros pasan de largo.'},
+ miniluz:{name:'Los Miniluz',say:'¡Hola! Somos los Miniluz. Vivimos en un mundo diminuto. Y solo algunas veces salimos a vuestro mundo.'}
 };
-const greeting=document.getElementById('greeting');
-const friendMessage=document.getElementById('friend-message');
-let soundOn=false, speechReady='speechSynthesis' in window;
-const sound=document.getElementById('sound'),soundLabel=document.getElementById('sound-label');
-function speak(message){
-  if(!speechReady || !soundOn)return;
-  window.speechSynthesis.cancel();
-  const speech=new SpeechSynthesisUtterance(message);
-  speech.lang='es-ES';speech.rate=.93;speech.pitch=1.12;
-  const voices=window.speechSynthesis.getVoices();
-  speech.voice=voices.find(voice=>voice.lang==='es-ES')||voices.find(voice=>voice.lang.startsWith('es'))||null;
-  speech.onerror=()=>{soundOn=false;sound.setAttribute('aria-pressed','false');soundLabel.textContent='Escuchar saludo';greeting.textContent='¡Toca a los amigos o el cielo para jugar con Ari!';};
-  window.speechSynthesis.speak(speech);
+const animalKeys=['nilo','ari','lua','pipo','tilo','mima'];
+const voices=window.PANDILLA_VOCES||{};
+$('#animal-grid').innerHTML=animalKeys.map(key=>{let p=people[key];return '<button class="friend-animal" style="--card:'+p.color+'" data-person="'+key+'" type="button" aria-label="Saludar a '+p.name+'"><span class="animal '+key+'"></span><strong>'+p.name+'</strong><span class="character-audio-icon" aria-hidden="true">♪</span></button>'}).join('');
+// Audio real: una voz por personaje. No se hacen pasar voces automáticas por las grabaciones originales.
+let greetingAudio=null,speakingBtn=null,greetingTimer=null,sleepMode='idle',userActivated=false,lastPlayed=null;
+function stopGreeting(){const wave=$('#voice-wave');if(wave)wave.hidden=true;if(greetingAudio){greetingAudio.pause();greetingAudio.onended=null;greetingAudio.onerror=null;greetingAudio=null}if(speakingBtn){speakingBtn.classList.remove('is-speaking');speakingBtn=null}lastPlayed=null}
+function sayVoice(btn,explicit=false){
+ const key=btn.dataset.person,src=voices[key];
+ if(!src){btn.classList.add('presenting');return false}
+ if(!explicit&&!userActivated)return false;
+ if(greetingAudio&&lastPlayed===key&&!greetingAudio.paused)return true;
+ stopGreeting();
+ if(sleepMode!=='idle')stopSleep();
+ $$('video').forEach(v=>v.pause());
+ const a=new Audio(src);greetingAudio=a;speakingBtn=btn;lastPlayed=key;a.preload='auto';
+ a.addEventListener('playing',()=>{if(greetingAudio===a){btn.classList.add('is-speaking','presenting');const wave=$('#voice-wave');if(wave)wave.hidden=false}});
+ function end(){if(greetingAudio!==a)return;stopGreeting();const wave=$('#voice-wave');if(wave)wave.hidden=true}
+ a.onended=end;a.onerror=end;
+ a.play().catch(end);
+ return true
 }
-sound.addEventListener('click',()=>{
-  if(!speechReady){greeting.textContent='¡Hola! Bienvenidos a la pandilla de papel.';soundLabel.textContent='Saludo';return;}
-  soundOn=!soundOn;sound.setAttribute('aria-pressed',String(soundOn));
-  soundLabel.textContent=soundOn?'Silenciar saludos':'Escuchar saludo';
-  if(soundOn)speak('¡Hola! Bienvenidos a La pandilla de papel. Cuentos de colores para crecer y aprender. ¡Vamos a jugar!');
-  else window.speechSynthesis.cancel();
-});
-document.querySelectorAll('[data-friend]').forEach(button=>{
-  button.addEventListener('click',()=>{
-    const friend=names[button.dataset.friend];
-    if(!friend)return;
-    document.querySelectorAll('.friend-card').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.friend===button.dataset.friend)));
-    greeting.textContent=friend.message;
-    friendMessage.textContent=friend.message;
-    const matches=document.querySelectorAll('[data-friend="'+button.dataset.friend+'"]');
-    matches.forEach(el=>{el.classList.remove('jump');void el.offsetWidth;el.classList.add('jump');window.setTimeout(()=>el.classList.remove('jump'),700);});
-    speak(friend.message);
-  });
-});
-const motion=document.getElementById('motion');
-let paused=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-function applyMotion(){
-  document.body.classList.toggle('motion-paused',paused);
-  motion.setAttribute('aria-pressed',String(paused));
-  motion.setAttribute('aria-label',paused?'Reanudar animaciones':'Pausar animaciones');
-  motion.querySelector('span').textContent=paused?'▶':'Ⅱ';
+function speak(){/* Los juegos se explican con instrucciones visuales hasta disponer de audios grabados. */}
+const voiceCount=Object.keys(voices).filter(k=>k!=='buenas-noches'&&typeof voices[k]==='string').length;
+document.body.classList.toggle('voice-unavailable',voiceCount===0);
+$$('[data-person]').forEach(btn=>{if(voices[btn.dataset.person]){btn.setAttribute('aria-label','Escuchar a '+people[btn.dataset.person].name);btn.dataset.voiceReady='true'}else{btn.setAttribute('aria-label','Saludar a '+people[btn.dataset.person].name);btn.classList.add('no-recording')}});
+document.addEventListener('pointerdown',()=>{userActivated=true},{once:true,passive:true});
+document.addEventListener('keydown',()=>{userActivated=true},{once:true});
+const garden=$('.garden'),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let paused=reduced,introIndex=0,introTimer=null,manualUntil=0;
+const intro=[
+ {who:'nilo',phase:'dig',time:1900},
+ {who:'elias',phase:'inspect',time:1800},
+ {who:'ari',phase:'fly',time:1800},
+ {who:'elvira',phase:'door',time:1700},
+ {who:'miniluz',phase:'reveal',time:5600},
+ {who:'madrina',phase:'together',time:4500},
+ {who:'elvira',phase:'finish',time:0}
+];
+function caption(name){$('#greeting-name').textContent=name;$('#greeting-text').textContent='';}
+function highlight(who){$$('.garden [data-person]').forEach(b=>b.classList.toggle('story-speaking',b.dataset.person===who))}
+function setIntro(i){
+ clearTimeout(introTimer);
+ introIndex=Math.max(0,Math.min(i,intro.length-1));manualUntil=0;
+ const scene=intro[introIndex];
+ garden.dataset.story=scene.phase;
+ garden.dataset.step=String(introIndex);
+ const opened=introIndex>=4, hatch=$('#intro-door'), wasOpened=hatch.getAttribute('aria-expanded')==='true';
+ // Keep the exit animation intact through the subsequent scenes; manual opening
+ // while motion is paused still reveals the four Miniluz immediately.
+ if(!opened)garden.classList.remove('instant-hatch');
+ else if(!wasOpened)garden.classList.toggle('instant-hatch',paused);
+ hatch.setAttribute('aria-expanded',String(opened));
+ hatch.setAttribute('aria-label',opened?'Trampilla abierta: los Miniluz han salido':'Abrir la trampilla del césped');
+ $('.intro-miniluz').hidden=!opened;
+ caption('El jardín de la Pandilla');highlight(scene.who);
+ $('#intro-next').textContent=introIndex===intro.length-1?'¡Otra vez!':'Siguiente escena';
+ scheduleIntro(scene.time);
 }
-applyMotion();
-motion.addEventListener('click',()=>{paused=!paused;applyMotion();});
-const menu=document.querySelector('.menu-button'),nav=document.getElementById('nav');
-menu.addEventListener('click',()=>{let open=menu.getAttribute('aria-expanded')==='true';menu.setAttribute('aria-expanded',String(!open));nav.classList.toggle('open',!open);});
-nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{menu.setAttribute('aria-expanded','false');nav.classList.remove('open');}));
-// Each video is loaded only when selected. Starting the other restores the
-// previous poster so two videos cannot play over one another.
-let activePlayer=null,activePoster=null;
-document.querySelectorAll('[data-video]').forEach(button=>{
-  button.addEventListener('click',()=>{
-    if(speechReady)window.speechSynthesis.cancel();
-    if(activePlayer&&activePoster)activePlayer.replaceChildren(activePoster);
-    const player=button.closest('.video-player');
-    const iframe=document.createElement('iframe');
-    iframe.src='https://www.youtube-nocookie.com/embed/'+button.dataset.video+'?autoplay=1&rel=0';
-    iframe.title=button.dataset.videoTitle+' en YouTube';
-    iframe.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-    iframe.referrerPolicy='strict-origin-when-cross-origin';iframe.allowFullscreen=true;
-    activePlayer=player;activePoster=button;player.replaceChildren(iframe);
-  });
+function scheduleIntro(delay){
+ clearTimeout(introTimer);
+ if(paused||!delay||introIndex===intro.length-1)return;
+ introTimer=setTimeout(()=>{if(paused)return;if(Date.now()<manualUntil){scheduleIntro(Math.max(1000,manualUntil-Date.now()));return}setIntro(introIndex+1)},delay);
+}
+function setMotion(){
+ document.body.classList.toggle('paused',paused);
+ $('#motion').setAttribute('aria-pressed',String(paused));
+ $('#motion').setAttribute('aria-label',paused?'Reanudar historia':'Pausar historia');
+ $('#motion').title=paused?'Reanudar historia':'Pausar historia';
+ $('#motion').textContent=paused?'▶':'Ⅱ';
+ if(paused)clearTimeout(introTimer);else scheduleIntro(intro[introIndex].time);
+}
+function present(btn,play=false,explicit=false){
+ const p=people[btn.dataset.person];if(!p)return;
+ $$('[data-person].presenting').forEach(b=>{if(b!==speakingBtn)b.classList.remove('presenting')});
+ btn.classList.add('presenting');
+ $('#friend-note').textContent=voiceCount?'Toca o pulsa un personaje para escucharle.':'Toca a los personajes para saludarlos.';
+ if(garden.contains(btn)){caption(p.name);highlight(btn.dataset.person);if(introIndex>=4&&play){manualUntil=Date.now()+10000;if(!paused&&introIndex<intro.length-1)scheduleIntro(10000)}}
+ if(play)sayVoice(btn,explicit)
+}
+$$('[data-person]').forEach(btn=>{
+ btn.addEventListener('pointerenter',e=>{if(e.pointerType==='touch')return;present(btn);clearTimeout(greetingTimer);greetingTimer=setTimeout(()=>{if(btn.matches(':hover'))sayVoice(btn,false)},350)});
+ btn.addEventListener('pointerleave',()=>{clearTimeout(greetingTimer);if(btn!==speakingBtn)btn.classList.remove('presenting')});
+ btn.addEventListener('focus',()=>present(btn));
+ btn.addEventListener('blur',()=>{if(btn!==speakingBtn)btn.classList.remove('presenting')});
+ btn.addEventListener('click',()=>{clearTimeout(greetingTimer);userActivated=true;present(btn,true,true)});
 });
+$('#intro-next').addEventListener('click',()=>setIntro(introIndex===intro.length-1?0:introIndex+1));
+$('#intro-restart').addEventListener('click',()=>{setIntro(0);if(!reduced){paused=false;setMotion()}});
+$('#intro-door').addEventListener('click',()=>{userActivated=true;if(introIndex<4)setIntro(4);});
+$('#motion').addEventListener('click',()=>{paused=!paused;setMotion()});
+setIntro(0);setMotion();
+$('#menu').addEventListener('click',()=>{const open=$('#nav').classList.toggle('open');$('#menu').setAttribute('aria-expanded',String(open))});$$('#nav a').forEach(a=>a.addEventListener('click',()=>{$('#nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false')}));
+const dialogs=$$('dialog');let lastFocus=null;function openDialog(id){stopGreeting();lastFocus=document.activeElement;if(sleepMode!=='idle')stopSleep('Lectura detenida.');document.querySelectorAll('video').forEach(v=>v.pause());$('#'+id).showModal();document.body.style.overflow='hidden'}
+dialogs.forEach(d=>{d.addEventListener('close',()=>{document.body.style.overflow='';if(d.id==='video-dialog')$('#youtube-frame').replaceChildren();lastFocus?.focus()})});$$('[data-close]').forEach(b=>b.addEventListener('click',()=>$('#'+b.dataset.close).close()));
+const books={huellas:{title:'Elías y el misterio de las huellas gigantes',pages:6,amazon:'https://www.amazon.es/s?k=El%C3%ADas+y+el+misterio+de+las+huellas+gigantes+Liza+Mars',direct:false},lupa:{title:'Elvira, Elías y el secreto de la lupa mágica',pages:6,amazon:'https://www.amazon.es/s?k=Elvira+El%C3%ADas+y+el+secreto+de+la+lupa+m%C3%A1gica+Liza+Mars',direct:false}};
+$$('[data-book-amazon]').forEach(a=>{const b=books[a.dataset.bookAmazon];if(b){a.href=b.amazon;a.setAttribute('aria-label','Ver '+b.title+' en Amazon')}});
+let book='huellas',page=1;
+function renderPage(){let n=String(page).padStart(2,'0');$('#reader-title').textContent=books[book].title;$('#page').src='lecturas/'+book+'/p-'+n+'.jpg';$('#page').alt=books[book].title+', página '+page;$('#page-number').textContent='Página '+page+' de '+books[book].pages;$('#prev').disabled=$('#prev2').disabled=page===1;$('#next').disabled=$('#next2').disabled=page===books[book].pages;const finalPage=page===books[book].pages;$('#reader-buy').hidden=!finalPage;$('#reader').classList.toggle('final-page',finalPage);$('#reader-amazon').href=books[book].amazon;$('#reader-amazon-quick').href=books[book].amazon;$('#reader-amazon-quick').setAttribute('aria-label','Ver '+books[book].title+' en Amazon');$('#reader-amazon').textContent=books[book].direct?'Comprar el libro en Amazon':'Buscar este libro en Amazon';if(page<books[book].pages){let preload=new Image();preload.src='lecturas/'+book+'/p-'+String(page+1).padStart(2,'0')+'.jpg'}}
+function turn(delta){page=Math.min(books[book].pages,Math.max(1,page+delta));renderPage()}
+$$('[data-read]').forEach(b=>b.addEventListener('click',()=>{book=b.dataset.read;page=1;renderPage();openDialog('reader')}));['prev','prev2'].forEach(id=>$('#'+id).addEventListener('click',()=>turn(-1)));['next','next2'].forEach(id=>$('#'+id).addEventListener('click',()=>turn(1)));$('#reader').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();turn(1)}if(e.key==='ArrowLeft'){e.preventDefault();turn(-1)}});
+$$('[data-youtube]').forEach(b=>b.addEventListener('click',()=>{let iframe=document.createElement('iframe');const id=b.dataset.youtube;iframe.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';iframe.title=b.dataset.title;iframe.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';iframe.allowFullscreen=true;$('#video-title').textContent=b.dataset.title;$('#video-link').href='https://youtu.be/'+id;$('#youtube-frame').replaceChildren(iframe);openDialog('video-dialog')}));
+const colors={red:'Roja',pink:'Rosa',yellow:'Amarilla',green:'Verde',blue:'Azul',purple:'Violeta'};
+const stones=[
+ {who:'nilo',clue:'Nilo encontró una piedra del color de una fresa. ¿Cuál es?',answer:'red'},
+ {who:'lua',clue:'Lúa rescató una piedra del color de su pelaje. ¿Cuál es?',answer:'pink'},
+ {who:'ari',clue:'Ari voló hasta una piedra del color del sol. ¿Cuál es?',answer:'yellow'},
+ {who:'mima',clue:'Mima vio una piedra del color de las hojas. ¿Cuál es?',answer:'green'},
+ {who:'tilo',clue:'Tilo construyó un puente para llegar a una piedra del color del cielo. ¿Cuál es?',answer:'blue'},
+ {who:'pipo',clue:'Pipo desenredó el ovillo y encontró una piedra violeta. ¿Cuál es?',answer:'purple'}
+];
+const guesses=[
+ {clue:'Tengo unas orejas muy grandes y me encanta saltar. ¿Quién soy?',answer:'lua',opts:['nilo','lua','mima']},
+ {clue:'Llevo un caparazón en la espalda y camino sin prisas. ¿Quién soy?',answer:'mima',opts:['mima','pipo','ari']},
+ {clue:'Puedo volar por encima de los árboles. ¿Quién soy?',answer:'ari',opts:['tilo','ari','lua']},
+ {clue:'Tengo púas por todo el cuerpo y resuelvo enredos con paciencia. ¿Quién soy?',answer:'pipo',opts:['nilo','mima','pipo']},
+ {clue:'Soy amarillo, llevo un peto azul y me gusta ayudar. ¿Quién soy?',answer:'tilo',opts:['ari','tilo','nilo']},
+ {clue:'Tengo una cola larga y peluda, y una nariz que descubre pistas. ¿Quién soy?',answer:'nilo',opts:['lua','pipo','nilo']}
+];
+let mode='stones',round=0,solved=false,finished=false;
+function rounds(){return mode==='stones'?stones:guesses}
+function renderGame(){let list=rounds();$('#progress').innerHTML=list.map((_,i)=>'<span class="'+(i<round?'done':i===round?'current':'')+'"></span>').join('');$('#progress').setAttribute('aria-label',round+' de '+list.length+' pistas resueltas');$('#feedback').textContent='';$('#feedback').classList.remove('try');$('#advance').hidden=true;$('#listen-clue').hidden=true;$('#answers').replaceChildren();solved=false;
+ if(round>=list.length){finished=true;$('#clue-character').className='clue-character animal ari';$('#clue').textContent=mode==='stones'?'¡El pueblo de los Miniluz brilla de nuevo!':'¡Has descubierto a los seis amigos!';$('#listen-clue').hidden=true;$('#feedback').textContent='¡Lo has conseguido! Gracias por tu ayuda.';$('#advance').textContent='Volver a jugar';$('#advance').hidden=false;speak($('#clue').textContent+' '+$('#feedback').textContent);return}
+ finished=false;let r=list[round];$('#clue-character').className=mode==='stones'?'clue-character animal '+r.who:'clue-character animal ari';$('#clue').textContent=r.clue;$('#advance').textContent='Continuar';let opts=mode==='stones'?Object.keys(colors):r.opts;
+ opts.forEach(k=>{let b=document.createElement('button');b.type='button';b.className='answer';b.dataset.key=k;b.innerHTML=mode==='stones'?'<span class="gem g-'+k+'"></span><span>'+colors[k]+'</span>':'<span class="animal '+k+'"></span><span>'+people[k].name+'</span>';b.addEventListener('click',()=>answer(k,b));$('#answers').appendChild(b)});speak(r.clue);
+}
+function answer(key,b){if(solved||finished)return;let r=rounds()[round];$$('.answer').forEach(x=>x.classList.remove('incorrect'));if(key===r.answer){solved=true;b.classList.add('correct');$$('.answer').forEach(x=>x.disabled=true);$('#feedback').classList.remove('try');$('#feedback').textContent=mode==='stones'?'¡Bien hecho! Una piedra recuperada.':'¡Eso es! Es '+people[key].name+'.';$('#advance').hidden=false;speak($('#feedback').textContent);$('#advance').focus()}else{b.classList.add('incorrect');$('#feedback').classList.add('try');$('#feedback').textContent='¡Casi! Mira otra vez la pista y prueba de nuevo.';speak($('#feedback').textContent)}}
+$$('[data-game]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.game;round=0;$('#game-title').textContent=mode==='stones'?'Las seis piedras mágicas':'¿Quién es quién?';renderGame();openDialog('game')}));
+$('#listen-clue').addEventListener('click',()=>speak($('#clue').textContent,true));$('#advance').addEventListener('click',()=>{if(finished)round=0;else if(solved)round++;renderGame();$('#clue').setAttribute('tabindex','-1');$('#clue').focus()});
 
-// Children can direct Ari's flight by touching an empty spot in the landscape.
-const stage=document.querySelector('.world-hero .stage');
-const bird=stage.querySelector('.puppet.ari');
-let guideAnimation=null,guideTimer=null,flightNumber=0;
-const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
-function guideBird(x,y){
-  clearTimeout(guideTimer);
-  const number=++flightNumber;
-  const bounds=stage.getBoundingClientRect();
-  const current=bird.getBoundingClientRect();
-  if(guideAnimation){guideAnimation.cancel();guideAnimation=null;}
-  const startX=current.left-bounds.left,startY=current.top-bounds.top;
-  const endX=clamp(x-bird.offsetWidth/2,4,Math.max(4,bounds.width-bird.offsetWidth-4));
-  const endY=clamp(y-bird.offsetHeight/2,4,Math.max(4,bounds.height-bird.offsetHeight-65));
-  bird.classList.add('guided');
-  bird.style.left=startX+'px';bird.style.top=startY+'px';bird.style.bottom='auto';
-  const finish=()=>{
-    if(number!==flightNumber)return;
-    bird.style.left=endX+'px';bird.style.top=endY+'px';
-    if(guideAnimation){guideAnimation.cancel();guideAnimation=null;}
-    greeting.textContent='¡Pío, pío! ¡Aquí estoy!';
-    speak('¡Pío, pío! ¡Aquí estoy!');
-    guideTimer=window.setTimeout(()=>{
-      if(number!==flightNumber||paused)return;
-      bird.classList.remove('guided');bird.style.removeProperty('left');bird.style.removeProperty('top');bird.style.removeProperty('bottom');
-    },5500);
-  };
-  if(paused || typeof bird.animate!=='function'){finish();return;}
-  greeting.textContent='¡Ari va volando hacia ti!';
-  const duration=clamp(Math.hypot(endX-startX,endY-startY)*2.1,600,1600);
-  guideAnimation=bird.animate([
-    {left:startX+'px',top:startY+'px',transform:'rotate(-4deg)'},
-    {left:((startX+endX)/2)+'px',top:Math.max(0,((startY+endY)/2)-35)+'px',transform:'rotate(-12deg)'},
-    {left:endX+'px',top:endY+'px',transform:'rotate(0deg)'}
-  ],{duration,easing:'ease-in-out',fill:'forwards'});
-  guideAnimation.finished.then(finish).catch(()=>{});
-}
-stage.addEventListener('click',event=>{
-  if(event.target.closest('button,a'))return;
-  const bounds=stage.getBoundingClientRect();
-  guideBird(event.clientX-bounds.left,event.clientY-bounds.top);
-});
-motion.addEventListener('click',()=>{
-  if(guideAnimation){if(paused)guideAnimation.pause();else guideAnimation.play();}
-  if(!paused&&bird.classList.contains('guided')&&!guideAnimation){
-    bird.classList.remove('guided');bird.style.removeProperty('left');bird.style.removeProperty('top');bird.style.removeProperty('bottom');
-  }
-});
-window.addEventListener('resize',()=>{
-  if(!bird.classList.contains('guided'))return;
-  clearTimeout(guideTimer);flightNumber++;
-  if(guideAnimation){guideAnimation.cancel();guideAnimation=null;}
-  bird.classList.remove('guided');bird.style.removeProperty('left');bird.style.removeProperty('top');bird.style.removeProperty('bottom');
-});
-const previews={
-  dibujos:{title:'Mis primeros dibujos',image:'assets/colorear-muestra.png',alt:'Ejemplo de un animalito para colorear de contorno sencillo y claro.',caption:'Una muestra de los dibujos de la colección.'},
-  cometa:{title:'La cometa de los seis colores',image:'assets/cuento-muestra.png',alt:'Ejemplo de una ilustración en color de La cometa de los seis colores.',caption:'Un vistazo a las ilustraciones de la aventura.'}
-};
-const dialog=document.getElementById('preview-dialog');
-document.querySelectorAll('[data-preview]').forEach(b=>b.addEventListener('click',()=>{
-  const p=previews[b.dataset.preview];
-  document.getElementById('preview-title').textContent=p.title;
-  document.getElementById('preview-img').src=p.image;
-  document.getElementById('preview-img').alt=p.alt;
-  document.getElementById('preview-caption').textContent=p.caption;
-  dialog.showModal();
-}));
-dialog.querySelector('.close').addEventListener('click',()=>dialog.close());
-dialog.addEventListener('click',e=>{if(e.target===dialog){const rect=dialog.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)dialog.close();}});
+// Cuento de buenas noches en audio local, preparado para reproducción con la pantalla apagada.
+const sleepRecording=voices['buenas-noches'];
+let nightAudio=null;
+function stopSleep(status='Cuento detenido.'){if(nightAudio){nightAudio.pause();nightAudio.currentTime=0}sleepMode='idle';$('#sleep-play').textContent='Escuchar cuento';$('#sleep-stop').disabled=true;$('#sleep-status').textContent=status}
+if(sleepRecording){
+ nightAudio=new Audio(sleepRecording);nightAudio.preload='metadata';
+ $('#sleep-player').hidden=false;$('#sleep-status').textContent='Escucha el cuento a tu ritmo, incluso con la pantalla apagada.';
+ $('#sleep-play').addEventListener('click',()=>{if(sleepMode==='playing'){nightAudio.pause();sleepMode='paused';$('#sleep-play').textContent='Continuar cuento';return}stopGreeting();$$('video').forEach(v=>v.pause());nightAudio.play().then(()=>{sleepMode='playing';$('#sleep-play').textContent='Pausar cuento';$('#sleep-stop').disabled=false}).catch(()=>stopSleep('No se pudo reproducir el audio.'))});
+ $('#sleep-stop').addEventListener('click',()=>stopSleep());nightAudio.onended=()=>stopSleep('Buenas noches, exploradores.');nightAudio.onerror=()=>stopSleep('No se pudo reproducir el audio.');
+}else{$('#sleep-player').hidden=true}
+$$('video').forEach(v=>v.addEventListener('play',()=>{stopGreeting();if(sleepMode!=='idle')stopSleep()}));
+window.addEventListener('pagehide',()=>{stopGreeting();if(sleepMode!=='idle')stopSleep()});
