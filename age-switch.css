@@ -1,0 +1,16 @@
+/* Shared age navigation for both Spanish landing pages. */
+.age-brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.age-switch{position:relative;font-size:13px;font-weight:800;line-height:1.2;color:#173b54;z-index:25}
+.age-switch summary{list-style:none;display:flex;align-items:center;gap:7px;cursor:pointer;white-space:nowrap;background:#fff9dd;border:2px solid #fff;border-radius:22px;padding:8px 11px;box-shadow:0 2px 0 #d9b85b;user-select:none}
+.age-switch summary::-webkit-details-marker{display:none}
+.age-chevron{width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-3px}
+.age-switch[open] .age-chevron{transform:rotate(225deg);margin-top:3px}
+.age-options{position:absolute;top:calc(100% + 8px);left:0;min-width:155px;background:#fffdf1;border:2px solid #eedc9b;border-radius:14px;padding:5px;box-shadow:0 8px 24px #173b5433}
+.age-options a{display:block;white-space:nowrap;padding:11px 12px;border-radius:9px;text-decoration:none}
+.age-options a:hover,.age-options a:focus-visible{background:#ffefb2}
+.age-options a[aria-current=page]{background:#e2efd5;color:#37664c}
+.age-options a[aria-current=page]::after{content:' ✓'}
+.age-switch summary:focus-visible,.age-options a:focus-visible{outline:2px solid #08796e;outline-offset:2px}
+@media(max-width:1100px){.site-header .header-inner nav{top:100%}.age-brand{gap:7px}}
+@media(max-width:550px){.age-brand{flex-direction:column;align-items:flex-start;gap:3px}.age-switch summary{font-size:12px;padding:5px 9px}.site-header .header-inner{height:82px}.navwrap .age-brand{align-items:flex-start}.navwrap .sound-toggle{margin-left:auto}}
+@media(max-width:390px){.navwrap .sound-toggle #sound-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.navwrap .sound-toggle .speaker{font-size:16px}.navwrap .sound-toggle{padding:7px 10px}}
