@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Pandilla de Papel · Pequeños exploradores (4–6 años)</title>
+<meta name="description" content="Descubre un mundo de aventuras con Elvira, Elías, su madrina y los seis animales de La Pandilla de Papel. Cuentos y juegos de 4 a 6 años.">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../age-switch.css">
+<script src="../age-switch.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#inicio">Saltar al contenido</a>
+<header class="header">
+ <div class="topline"><span>Una colección de Liza Mars</span><span class="active-age">Mis primeras aventuras · 4–6 años</span></div>
+ <div class="navwrap">
+ <div class="age-brand"><a href="#inicio" class="brand" aria-label="La Pandilla de Papel, inicio"><span class="brand-bird animal ari"></span><span class="brand-word"><span>LA <b>PANDILLA</b></span><span>DE <b>PAPEL</b></span></span></a><details class="age-switch"><summary aria-label="Cambiar grupo de edad: de 4 a 6 años">De 4 a 6 años <span class="age-chevron" aria-hidden="true"></span></summary><div class="age-options"><a href="../index.html">De 2 a 4 años</a><a href="index.html" aria-current="page">De 4 a 6 años</a></div></details></div>
+ <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">Menú</button>
+ <nav id="nav" aria-label="Navegación principal"><a href="#amigos">La pandilla</a><a href="#cuentos">Cuentos</a><a href="#juegos">Juegos</a><a href="#videos">Vídeos</a><a href="#familias">Familias y profes</a></nav>
+ <button class="sound-toggle" id="sound" type="button" aria-pressed="false" title="Activar saludos hablados"><span class="speaker">◖))</span> <span id="sound-label">Escuchar saludo</span></button>
+ </div>
+</header>
+<main id="inicio">
+<section class="hero" aria-labelledby="hero-title">
+ <div class="hero-copy">
+  <div class="age-label"><span class="tiny-star">✦</span> DE 4 A 6 AÑOS</div>
+  <h1 id="hero-title">La <span class="rainbow"><span>P</span><span>a</span><span>n</span><span>d</span><span>i</span><span>l</span><span>l</span><span>a</span></span><br> de <span class="paper">Papel</span></h1>
+  <p class="hero-tag">¡Crecer es una<br class="desktop"> gran aventura!</p>
+  <p class="hero-intro">Elvira, Elías y los seis amigos han crecido. Con su madrina y una lupa mágica, vivirán aventuras, resolverán misterios, encontrarán tesoros y aprenderán juntos.</p>
+  <div class="hero-actions"><a class="btn primary" href="#cuentos">Leer un cuento</a><a class="btn coral" href="#juegos">¡Vamos a jugar!</a></div>
+  <p class="hero-sign">Mis primeras aventuras · Una colección de Liza Mars</p>
+ </div>
+ <div class="garden" aria-label="Jardín interactivo. Toca a un personaje para saludarle">
+  <span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span>
+  <button class="character human elias hero-elias bob" data-person="elias" aria-label="Saludar a Elías" type="button"><span class="sprite human elias"></span><span class="name-tag">Elías</span></button>
+  <button class="character human elvira hero-elvira bob" data-person="elvira" aria-label="Saludar a Elvira" type="button"><span class="sprite human elvira"></span><span class="name-tag">Elvira</span></button>
+  <button class="character human madrina hero-madrina bob" data-person="madrina" aria-label="Saludar a la madrina" type="button"><span class="sprite human madrina"></span><span class="name-tag">Madrina</span></button>
+  <button class="character creature hero-nilo bob" data-person="nilo" aria-label="Saludar a Nilo" type="button"><span class="sprite animal nilo"></span><span class="name-tag">Nilo</span></button>
+  <button class="character creature hero-ari fly" data-person="ari" aria-label="Saludar a Ari" type="button"><span class="sprite animal ari"></span><span class="name-tag">Ari</span></button>
+  <button class="character creature hero-lua bob" data-person="lua" aria-label="Saludar a Lúa" type="button"><span class="sprite animal lua"></span><span class="name-tag">Lúa</span></button>
+  <button class="character creature hero-pipo bob" data-person="pipo" aria-label="Saludar a Pipo" type="button"><span class="sprite animal pipo"></span><span class="name-tag">Pipo</span></button>
+  <button class="character creature hero-tilo bob" data-person="tilo" aria-label="Saludar a Tilo" type="button"><span class="sprite animal tilo"></span><span class="name-tag">Tilo</span></button>
+  <button class="character creature hero-mima bob" data-person="mima" aria-label="Saludar a Mima" type="button"><span class="sprite animal mima"></span><span class="name-tag">Mima</span></button>
+  <div id="greeting" class="greeting" aria-live="polite">¡Hola! Toca a tus amigos para conocerlos.</div>
+  <button class="motion" type="button" id="motion" aria-pressed="false" aria-label="Pausar animaciones" title="Pausar animaciones">Ⅱ</button>
+ </div>
+</section>
+<section class="journey" aria-label="Elige tu aventura"><a href="#cuentos" class="journey-card"><span class="journey-icon">📖</span><span><b>Leer</b><small>Historias llenas de magia</small></span></a><a href="#juegos" class="journey-card"><span class="journey-icon">🔎</span><span><b>Explorar</b><small>Busca pistas y juega</small></span></a><a href="#videos" class="journey-card"><span class="journey-icon">▶</span><span><b>Ver</b><small>La pandilla cobra vida</small></span></a></section>
+<section id="amigos" class="section friends">
+ <div class="section-heading"><span class="eyebrow">NUESTROS PROTAGONISTAS</span><h2>¡Qué bien que hayas venido!</h2><p>Elvira y Elías tienen muchas preguntas. Sus amigos les ayudan a encontrar las respuestas.</p></div>
+ <div class="human-grid">
+  <button class="friend-human" type="button" data-person="elias" style="--card:#d7f0ff;--accent:#087b9e"><span class="portrait human elias"></span><span><strong>Elías</strong><small>El pequeño detective</small><span class="description">Le encanta seguir huellas, investigar misterios y hacerse preguntas.</span></span></button>
+  <button class="friend-human" type="button" data-person="elvira" style="--card:#fce0e7;--accent:#b33d68"><span class="portrait human elvira"></span><span><strong>Elvira</strong><small>La exploradora</small><span class="description">Mira muy de cerca, se fija en los detalles y encuentra maravillas escondidas.</span></span></button>
+  <button class="friend-human" type="button" data-person="madrina" style="--card:#fdf0be;--accent:#986a12"><span class="portrait human madrina"></span><span><strong>La madrina</strong><small>La cómplice de sus aventuras</small><span class="description">Les regala una lupa especial y les anima a descubrir el mundo.</span></span></button>
+ </div>
+ <h3 class="subheading">Los seis amigos de siempre</h3>
+ <div class="animal-grid" id="animal-grid"></div>
+ <p class="friend-note" id="friend-note" aria-live="polite">Toca un personaje para saber qué le gusta hacer.</p>
+</section>
+<section id="cuentos" class="section books">
+ <div class="section-heading"><span class="eyebrow">MIS PRIMERAS AVENTURAS</span><h2>Dos misterios por resolver</h2><p>Abre un cuento y descubre qué pasa página a página. Puedes leerlo a solas o en compañía.</p></div>
+ <div class="book-grid">
+  <article class="book-card"><button class="book-cover" data-read="huellas" type="button" aria-label="Abrir Elías y el misterio de las huellas gigantes"><img src="lecturas/huellas/p-01.jpg" alt="Portada de Elías y el misterio de las huellas gigantes" loading="lazy"></button><div class="book-copy"><span class="book-kind">Misterio y naturaleza</span><h3>Elías y el misterio de las huellas gigantes</h3><p>¿Quién ha dejado esas huellas enormes? Acompaña a Elías y a la pandilla en una aventura de observación y descubrimiento.</p><div class="book-links"><button class="btn primary" data-read="huellas">Leer el cuento</button><a class="text-link" href="lecturas/huellas.pdf" target="_blank" rel="noopener">Abrir PDF</a></div></div></article>
+  <article class="book-card"><button class="book-cover" data-read="lupa" type="button" aria-label="Abrir Elvira, Elías y el secreto de la lupa mágica"><img src="lecturas/lupa/p-01.jpg" alt="Portada de Elvira, Elías y el secreto de la lupa mágica" loading="lazy"></button><div class="book-copy"><span class="book-kind pink">Magia y cooperación</span><h3>Elvira, Elías y el secreto de la lupa mágica</h3><p>Una puerta diminuta, un pueblo escondido y seis piedras de colores. Cada amigo tiene algo especial que aportar.</p><div class="book-links"><button class="btn primary" data-read="lupa">Leer el cuento</button><a class="text-link" href="lecturas/lupa.pdf" target="_blank" rel="noopener">Abrir PDF</a></div></div></article>
+ </div>
+</section>
+<section id="juegos" class="section play-section">
+ <div class="section-heading"><span class="eyebrow">APRENDE JUGANDO</span><h2>¡En marcha, exploradores!</h2><p>Mira, escucha, piensa y prueba las veces que necesites. Aquí no hay prisa.</p></div>
+ <div class="game-grid">
+  <article class="game-card stones-card"><div class="game-art gems"><span class="gem g-red"></span><span class="gem g-pink"></span><span class="gem g-yellow"></span><span class="gem g-green"></span><span class="gem g-blue"></span><span class="gem g-purple"></span><span class="game-figure animal nilo"></span></div><div class="game-copy"><h3>Las seis piedras mágicas</h3><p>Escucha la pista y elige una piedra. ¡Ayuda a los Miniluz a recuperar la luz!</p><button class="btn primary" data-game="stones">Jugar</button></div></article>
+  <article class="game-card detective-card"><div class="game-art detective"><span class="detective-human human elias"></span><span class="detective-animal animal mima"></span><span class="magnify">?</span></div><div class="game-copy"><h3>¿Quién es quién?</h3><p>Descubre qué amigo se esconde detrás de cada pista. Fíjate en sus características.</p><button class="btn coral" data-game="guess">Jugar</button></div></article>
+ </div>
+</section>
+<section id="videos" class="section videos">
+ <div class="section-heading"><span class="eyebrow">CUENTOS ANIMADOS</span><h2>¡La pandilla cobra vida!</h2><p>Las aventuras de nuestros amigos, también en movimiento.</p></div>
+ <div class="video-grid">
+ <article class="video-card"><video controls preload="metadata" playsinline poster="assets/huellas-video.jpg" aria-label="Elías y el misterio de las huellas gigantes"><source src="assets/huellas.mp4" type="video/mp4">Tu navegador no puede reproducir el vídeo.</video><div><h3>Elías y el misterio de las huellas gigantes</h3><p>Sigue las pistas con Elías y los animalitos.</p></div></article>
+ <article class="video-card"><button class="video-preview" id="play-lupa" data-youtube="W-yUTeZksIY" data-video-title="Elvira, Elías y el secreto de la lupa mágica" aria-label="Reproducir Elvira, Elías y el secreto de la lupa mágica" type="button"><img src="assets/lupa-escenas.webp" alt="Elvira, Elías y su madrina descubren una lupa mágica" loading="lazy"><span class="play-icon">▶</span></button><div><h3>Elvira, Elías y el secreto de la lupa mágica</h3><p>¿Qué se esconde al otro lado de la puerta azul?</p><a class="text-link" href="https://youtu.be/W-yUTeZksIY" target="_blank" rel="noopener">Ver en YouTube</a></div></article>
+  <article class="video-card"><button class="video-preview new-video-preview" data-youtube="OIoLDSY6s_s" data-video-title="Una nueva aventura de La Pandilla de Papel" aria-label="Reproducir el nuevo vídeo de La Pandilla de Papel" type="button"><span class="new-video-label">La Pandilla de Papel</span><span class="play-icon" aria-hidden="true">▶</span><span class="new-video-caption">¡Un nuevo vídeo!</span></button><div><h3>Una nueva aventura de La Pandilla de Papel</h3><a class="text-link" href="https://youtu.be/OIoLDSY6s_s" target="_blank" rel="noopener">Ver en YouTube</a></div></article>
+ </div>
+ <p class="video-note">Para disfrutar juntos en familia. <a href="https://www.youtube.com/@lapandilladepapel" target="_blank" rel="noopener">Visitar nuestro canal</a></p>
+</section>
+<section id="familias" class="section family">
+ <div class="family-visual"><img src="assets/lupa-escenas.webp" alt="La madrina comparte pequeños descubrimientos con Elvira y Elías" loading="lazy"></div>
+ <div class="family-copy"><span class="eyebrow">FAMILIAS Y PROFES</span><h2>Las aventuras continúan fuera de la pantalla</h2><p>Entre los 4 y los 6 años, los cuentos pueden despertar preguntas, ampliar vocabulario y animar a observar, imaginar y compartir.</p><div class="family-ideas"><details open><summary>En casa: el juego de la lupa</summary><p>Buscad tres cosas pequeñas que normalmente pasan desapercibidas. Después, dibujadlas y contad cómo las encontrasteis.</p></details><details><summary>En el aula: seis piedras, seis colores</summary><p>Repartid tarjetas de colores, inventad pistas y resolved entre todos dónde está cada piedra. Dejad que cada niño aporte una idea.</p></details><details><summary>Después de leer: una nueva pregunta</summary><p>¿Qué habría ocurrido si un amigo no hubiera podido ayudar? ¿Cómo se sintió cada personaje? Inventad otro final juntos.</p></details></div><a class="text-link" href="https://lapandilladepapel.com/" target="_blank" rel="noopener">Conoce la colección para los más pequeños</a></div>
+</section>
+<section class="closing"><div class="closing-characters"><span class="animal lua"></span><span class="animal ari"></span><span class="animal nilo"></span></div><h2>Siempre hay algo nuevo por descubrir.</h2><a href="#inicio" class="btn primary">Volver al jardín</a></section>
+</main>
+<footer><span class="footer-brand">La Pandilla de Papel</span><p>Mis primeras aventuras · 4–6 años · Una colección de Liza Mars.</p><p><a href="https://lapandilladepapel.com/legal.html#privacidad" target="_blank" rel="noopener">Privacidad de la colección original</a> · <a href="https://lapandilladepapel.com/" target="_blank" rel="noopener">Web original</a></p></footer>
+<dialog id="reader" class="reader"><header class="dialog-top"><h2 id="reader-title"></h2><button class="close" type="button" data-close="reader" aria-label="Cerrar lector">×</button></header><div class="reader-body"><button id="prev" class="page-btn" type="button" aria-label="Página anterior">‹</button><img id="page" alt=""><button id="next" class="page-btn" type="button" aria-label="Página siguiente">›</button></div><div class="reader-controls"><button id="prev2" class="btn secondary">Anterior</button><span id="page-number" aria-live="polite"></span><button id="next2" class="btn primary">Siguiente</button></div><p class="reader-tip">Puedes usar también las flechas del teclado.</p></dialog>
+<dialog id="game" class="game-dialog"><header class="dialog-top"><h2 id="game-title"></h2><button type="button" class="close" data-close="game" aria-label="Cerrar juego">×</button></header><div class="game-body"><div id="progress" class="progress" aria-label="Progreso"></div><div id="clue-character" class="clue-character"></div><h3 id="clue"></h3><button class="listen" id="listen-clue" type="button">◖)) Escuchar pista</button><div class="answers" id="answers"></div><p id="feedback" aria-live="polite"></p><button id="advance" class="btn primary" hidden>Continuar</button></div></dialog>
+<dialog id="video-dialog" class="video-dialog"><header class="dialog-top"><h2 id="video-title">Elvira, Elías y el secreto de la lupa mágica</h2><button class="close" type="button" data-close="video-dialog" aria-label="Cerrar vídeo">×</button></header><div id="youtube-frame"></div><p><a class="text-link" id="video-external" href="https://youtu.be/W-yUTeZksIY" target="_blank" rel="noopener">Abrir el vídeo en YouTube</a></p></dialog>
+<script src="app.js"></script>
+</body></html>
