@@ -1,0 +1,32 @@
+/* Door workshop: a real button, independent of the other games. */
+.craft-scene{overflow:hidden;isolation:isolate}
+.craft-scene .craft-garden,.craft-scene .craft-elvira,.craft-scene .craft-miniluz{pointer-events:none}
+.craft-scene .craft-door{--door-color:#208fc4;z-index:4;padding:0;cursor:pointer;background:#2d4d55;overflow:visible;perspective:650px;box-shadow:0 0 0 4px #d4ae75,0 7px 12px #385a4866}
+.craft-door-panel,.craft-portal{position:absolute;inset:0;border-radius:inherit;display:block;pointer-events:none}
+.craft-door-panel{z-index:2;transform-origin:0 50%;background:repeating-linear-gradient(90deg,transparent 0%,transparent 19%,#0002 20%,#fff3 21%),var(--door-color);box-shadow:inset 4px 4px 8px #fff3,inset -3px -4px 5px #0002;transition:transform .65s cubic-bezier(.25,.7,.25,1),background .25s}
+.craft-portal{background:radial-gradient(ellipse at 50% 70%,#fffde0 0%,#ffe48a 30%,#e0ad53 57%,#40535d 85%);box-shadow:inset 0 0 16px #623c24;overflow:hidden;opacity:0;transition:opacity .4s}
+.craft-portal i{position:absolute;font-style:normal;color:#fff;text-shadow:0 0 10px #fff;left:45%;top:26%;animation:door-spark 2.4s ease-in-out infinite}
+.craft-portal i:nth-child(2){left:19%;top:56%;animation-delay:-.8s}.craft-portal i:nth-child(3){left:64%;top:75%;animation-delay:-1.6s}
+@keyframes door-spark{50%{transform:scale(1.45);opacity:.5}}
+.craft-scene.door-open .craft-door-panel{transform:rotateY(-77deg)}
+.craft-scene.door-open .craft-portal{opacity:1}
+.craft-scene .craft-miniluz{width:26%;right:27%;bottom:9%;z-index:5;opacity:0;transform:translateX(-22%) scale(.36);transform-origin:bottom center;transition:opacity .24s;filter:drop-shadow(0 0 8px #FFDC7A88)}
+.craft-scene.door-open .craft-miniluz{opacity:1;transform:translateX(64%) scale(1);animation:craft-arrival 1.65s both}
+@keyframes craft-arrival{0%,30%{transform:translateX(-22%) scale(.36);opacity:0}40%{opacity:1}55%{transform:translate(5%,-3%) scale(.62)}70%{transform:translate(26%,0) scale(.8)}85%{transform:translate(47%,-4%) scale(.94)}100%{transform:translateX(64%) scale(1)}}
+.craft-controls{position:relative;z-index:5}.craft-controls .palette button,.craft-controls .craft-decorations button{min-width:42px;min-height:42px;touch-action:manipulation}.craft-actions{display:flex;flex-wrap:wrap;gap:8px;flex-basis:100%}.craft-actions .btn{flex:1;min-width:135px}.craft-controls .craft-actions #craft-download{margin:0}.craft-file{color:#226c9d;font-weight:700;font-size:.95rem;text-decoration:underline}.craft-file[hidden],.reader-buy[hidden]{display:none!important}
+/* Final sample page: a clearly separated adult-facing continuation. */
+.reader-buy{border-top:1px solid #e6d9b2;background:#fff2c8;padding:14px 20px;display:flex;gap:14px;align-items:center;justify-content:space-between;border-radius:0 0 12px 12px}.reader-buy h3{margin:2px 0 4px;font-size:1.15rem;color:#255a50}.reader-buy p{font-size:.92rem;margin:0;color:#3f5950}.reader-family{font-size:.73rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#655435}.reader-buy .btn{white-space:normal;text-align:center;flex-shrink:0;max-width:48%}.reader.final-page .reader-body img{height:min(49vh,540px)}
+@media(max-width:600px){.reader-buy{flex-direction:column;text-align:center;padding:11px 12px;gap:8px}.reader-buy .btn{width:100%;max-width:none}.reader.final-page .reader-body img{height:auto;max-height:53dvh}.craft-controls .palette button,.craft-controls .craft-decorations button{min-width:40px;min-height:40px}}
+@media(prefers-reduced-motion:reduce){.craft-door-panel,.craft-portal,.craft-miniluz{transition:none!important;animation:none!important}.craft-portal i{animation:none}}
+/* Lively golden lanterns, visible in daylight as well as at dusk. */
+.village-lamps{z-index:3;isolation:isolate}
+.village-lamps i{width:5.5%;background:none;animation:none;opacity:1;overflow:visible}
+.village-lamps i::before,.village-lamps i::after{content:'';position:absolute;left:50%;top:50%;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+.village-lamps i::before{width:100%;height:100%;background:radial-gradient(circle,#fff6a6b8 0%,#ffd64b7a 25%,#ffb94225 54%,transparent 73%);animation:lantern-halo 3.2s ease-in-out infinite var(--ld)}
+.village-lamps i::after{width:24%;height:24%;min-width:4px;min-height:4px;background:#fffce2;box-shadow:0 0 4px 2px #fff7ab,0 0 11px 3px #ffd655;animation:lantern-core 3.2s ease-in-out infinite var(--ld)}
+.village-lamps i.v-small-light{width:3.8%}.village-lamps i.v-small-light::after{width:14%;height:14%;min-width:3px;min-height:3px;box-shadow:0 0 3px 1px #fff7ab,0 0 7px 2px #ffd655}
+.night .village-lamps i{background:none}.night .village-lamps i::before{width:145%;height:145%;background:radial-gradient(circle,#fff6aecf 0%,#ffd65e9c 28%,#ffb94242 55%,transparent 74%)}.night .village-lamps i::after{box-shadow:0 0 5px 3px #fff5a8,0 0 14px 6px #ffcf4f}
+@keyframes lantern-halo{0%,100%{opacity:.68;transform:translate(-50%,-50%) scale(.84)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.22)}}
+@keyframes lantern-core{0%,100%{opacity:.78;transform:translate(-50%,-50%) scale(.9)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.14)}}
+@media(prefers-reduced-motion:reduce){.village-lamps i::before,.village-lamps i::after{animation:none;opacity:1}}
+body.paused .village-lamps i::before,body.paused .village-lamps i::after{animation-play-state:paused}

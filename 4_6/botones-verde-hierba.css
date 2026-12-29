@@ -1,0 +1,56 @@
+/* Grass-green actions: a vivid, warm green, with dark high-contrast type.
+   Existing coral, gold and night-time actions remain distinct. */
+:root{
+ --grass-action:#74cb2e;
+ --grass-action-border:#4c9819;
+ --grass-action-ink:#183b0b;
+ --grass-action-shadow:#428117;
+ --grass-action-hover:#8add3f;
+ --grass-light:#dff5bf;
+ --grass-light-border:#89bb50;
+ --grass-light-hover:#c9ef9c;
+}
+.btn.primary,
+.intro-controls #intro-next,
+#cuentos .collection-amazon{
+ background:var(--grass-action);
+ color:var(--grass-action-ink);
+ border-color:var(--grass-action-border);
+ box-shadow:0 4px 0 var(--grass-action-shadow);
+}
+.btn.primary:hover,.btn.primary:focus-visible,
+.intro-controls #intro-next:hover,.intro-controls #intro-next:focus-visible,
+#cuentos .collection-amazon:hover,#cuentos .collection-amazon:focus-visible{
+ background:var(--grass-action-hover);
+ color:var(--grass-action-ink);
+ box-shadow:0 5px 0 var(--grass-action-shadow);
+}
+.btn.primary:active,.intro-controls #intro-next:active,#cuentos .collection-amazon:active{
+ background:#64b923;box-shadow:0 1px 0 var(--grass-action-shadow);
+}
+.mission-footer .btn#mission-next{box-shadow:0 4px 0 var(--grass-action-shadow)}
+.btn.secondary,
+.explorer-nav .btn,
+#cuentos .book-amazon,
+#reader .reader-direct,
+.mission-restart,
+.v-mobile-places button,
+.v-place-choice{
+ background:var(--grass-light);
+ color:var(--grass-action-ink);
+ border-color:var(--grass-light-border);
+}
+.btn.secondary:hover,.btn.secondary:focus-visible,
+.explorer-nav .btn:hover,.explorer-nav .btn:focus-visible,
+#cuentos .book-amazon:hover,#cuentos .book-amazon:focus-visible,
+#reader .reader-direct:hover,#reader .reader-direct:focus-visible,
+.mission-restart:hover,.mission-restart:focus-visible,
+.v-mobile-places button:hover,.v-mobile-places button:focus-visible,
+.v-place-choice:hover,.v-place-choice:focus-visible{
+ background:var(--grass-light-hover);color:var(--grass-action-ink);
+}
+/* Preserve meaningful checked/selected states and the bedtime theme. */
+.v-mobile-places button[aria-pressed=true]{background:#ffedb1;border-color:#e9be65}
+.v-place-choice.done{background:#b4e889;border-color:#5da837}
+#cuentos .collection-amazon{background:var(--grass-action);color:var(--grass-action-ink);border-color:var(--grass-action-border)}
+#cuentos .collection-amazon:hover,#cuentos .collection-amazon:focus-visible{background:var(--grass-action-hover)}

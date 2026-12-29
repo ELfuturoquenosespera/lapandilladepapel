@@ -1,0 +1,73 @@
+/* The original character artwork steps outside a colorful paper frame. */
+.character-profile{width:min(920px,calc(100% - 24px));max-width:920px;border:3px solid #fff9dc;border-radius:32px;background:#fffdf1;box-shadow:0 20px 85px #173e406b;overflow:auto;max-height:calc(100dvh - 24px);padding:0;isolation:isolate}
+.character-profile::backdrop{background:#173d35c9}
+.profile-close{position:absolute;z-index:10;right:13px;top:13px;background:#fff;box-shadow:0 3px 12px #163c3629;color:#23483f;width:48px;height:48px;font-size:2rem}
+.profile-layout{display:grid;grid-template-columns: minmax(0, .87fr) minmax(0,1.13fr);gap:30px;align-items:center;padding:35px 36px 36px}
+.profile-stage{position:relative;min-width:0;height:350px;isolation:isolate;display:grid;place-items:end center;overflow:visible}
+.profile-frame{position:absolute;inset:30px 12px 19px;background:radial-gradient(ellipse at 50% 30%,#fff9e9,var(--profile-color));border:7px solid #fff;border-radius:29px;box-shadow:0 8px 26px #3754482c,inset 0 0 0 2px #ffffff90;z-index:-1;transform:rotate(-3deg)}
+.profile-character-art{position:absolute;left:50%;bottom:4%;display:block;transform:translateX(-50%);transform-origin:center 85%;z-index:2;background-repeat:no-repeat;filter:drop-shadow(0 13px 10px #27443d35)}
+.profile-human{height:105%;aspect-ratio:1/2;width:auto;max-width:94%;background-size:300% 100%}
+.profile-animal{width:112%;max-width:385px;aspect-ratio:1;bottom:1%;background-size:300% 200%}
+.profile-minis{width:112%;bottom:6%;height:auto}.profile-minis img{width:100%;height:auto;display:block}
+.profile-stage .articulated-bird{position:absolute}
+.profile-stage .profile-spark{position:absolute;font-size:clamp(2rem,4vw,3.8rem);line-height:1;z-index:4;color:#ffca2d;text-shadow:0 0 9px #fff8cc;pointer-events:none}
+.ps1{left:2%;top:12%;animation:profile-twinkle 2s .15s ease-in-out infinite}.ps2{right:1%;top:20%;color:#fff!important;animation:profile-twinkle 2.4s .5s ease-in-out infinite}.ps3{right:12%;bottom:15%;animation:profile-twinkle 2.2s 1s ease-in-out infinite}
+.character-profile[open] .profile-character-art{animation:profile-pop .65s cubic-bezier(.15,.83,.28,1.1) both,profile-alive 3.1s .75s ease-in-out infinite}
+.character-profile[open] .profile-bubble{animation:profile-message .4s .18s ease-out both}
+.profile-copy{min-width:0;padding:16px 0 2px}
+.profile-copy h2{color:#174c4c;font-size:clamp(2.2rem,4.4vw,3.65rem);line-height:1.04;margin:0 0 5px;padding-right:24px}
+.profile-kind{font-size:clamp(1.05rem,2vw,1.3rem);font-weight:900;color:#34775b;margin:0 0 18px}
+.profile-bubble{position:relative;background:#fff;border:2px solid #e1e9d2;border-radius:23px;padding:20px 23px;box-shadow:0 5px 16px #2b533e12;color:#294c45}
+.profile-bubble:before{content:'';position:absolute;left:-13px;top:40%;width:22px;height:22px;background:#fff;border-left:2px solid #e1e9d2;border-bottom:2px solid #e1e9d2;transform:rotate(45deg)}
+.profile-bubble p{margin:0;font-size:clamp(1.05rem,1.7vw,1.25rem);line-height:1.45;position:relative}
+.profile-bubble .profile-hello{font-weight:900;color:#174e4b;font-size:clamp(1.3rem,2.1vw,1.65rem);line-height:1.22;margin:0 0 10px}
+.profile-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}.profile-actions [hidden]{display:none!important}.profile-actions .btn{min-height:51px}
+@keyframes profile-pop{0%{transform:translate(-50%,14%) scale(.66);opacity:0}55%{transform:translate(-50%,-6%) scale(1.09);opacity:1}100%{transform:translate(-50%,0) scale(1)}}
+@keyframes profile-alive{0%,100%{transform:translate(-50%,0) rotate(-1deg)}50%{transform:translate(-50%,-2%) rotate(1deg)}}
+@keyframes profile-twinkle{0%,100%{opacity:.55;scale:.76}50%{opacity:1;scale:1.13}}
+@keyframes profile-message{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:680px){.character-profile{border-radius:24px}.profile-layout{grid-template-columns:1fr;gap:2px;padding:22px 18px 22px}.profile-stage{height:clamp(195px,39vh,275px);max-width:390px;width:100%;margin:auto}.profile-human{height:105%}.profile-animal{width:min(88%,290px);bottom:0}.profile-frame{inset:21px 20px 15px}.profile-minis{width:min(100%,360px);bottom:3%}.profile-copy{padding:7px 0 0;text-align:center}.profile-copy h2{padding:0;font-size:clamp(2rem,8vw,3rem)}.profile-kind{margin-bottom:10px}.profile-bubble{padding:15px 16px;text-align:left}.profile-bubble:before{top:-12px;left:calc(50% - 11px);transform:rotate(135deg)}.profile-bubble p{font-size:1.04rem}.profile-actions{margin-top:13px;justify-content:center}.profile-actions .btn{flex:1;min-width:120px}.profile-close{top:8px;right:8px;width:42px;height:42px;min-width:42px}}
+@media(prefers-reduced-motion:reduce){.character-profile *, .character-profile[open] .profile-character-art, .character-profile[open] .profile-bubble{animation:none!important;transition:none!important}}
+
+/* A visible greeting on the card, followed by its large animated introduction. */
+#amigos [data-person], .garden [data-person]{touch-action:manipulation;cursor:pointer}
+#amigos .greet-now{z-index:8!important;transform:none!important}
+#amigos .greet-now .portrait,#amigos .greet-now .animal,#amigos .greet-now img,.garden .greet-now .sprite,.garden .greet-now .mini-walk-sprite{animation:card-greeting .52s ease-in-out!important;transform-origin:50% 80%;pointer-events:none}
+@keyframes card-greeting{0%,100%{transform:translateY(0) scale(1.08) rotate(0)}30%{transform:translateY(-13%) scale(1.22) rotate(-8deg)}65%{transform:translateY(-6%) scale(1.20) rotate(7deg)}}
+.gesture-art{background-image:none!important}
+.gesture-base,.gesture-limb{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;background-repeat:no-repeat;transform:translateZ(0)}
+.gesture-base{z-index:1;clip-path:var(--base-clip)}
+.gesture-limb{z-index:2;clip-path:var(--limb-clip);transform-origin:var(--joint);animation:gesture-wave 2.4s .65s ease-in-out infinite}
+.gesture-elias{--joint:30% 43%;--limb-clip:polygon(0 33%,24% 32%,30% 35%,35% 40%,34% 43%,30% 46%,0 46%);--base-clip:polygon(0 0,100% 0,100% 100%,0 100%,0 46%,30% 46%,34% 43%,35% 40%,30% 35%,24% 32%,0 33%)}
+.gesture-elvira{--joint:77% 45%;--limb-clip:polygon(100% 33%,82% 33%,76% 37%,74% 44%,78% 47%,100% 47%);--base-clip:polygon(0 0,100% 0,100% 33%,82% 33%,76% 37%,74% 44%,78% 47%,100% 47%,100% 100%,0 100%)}
+.gesture-tilo{--joint:65% 19%;--limb-clip:polygon(64% 0,100% 0,100% 20%,70% 22%,64% 17%);--base-clip:polygon(0 0,64% 0,64% 17%,70% 22%,100% 20%,100% 100%,0 100%)}
+.gesture-nilo{--joint:38% 60%;--limb-clip:polygon(0 18%,47% 18%,47% 43%,38% 59%,37% 70%,0 73%);--base-clip:polygon(0 0,100% 0,100% 100%,0 100%,0 73%,37% 70%,38% 59%,47% 43%,47% 18%,0 18%)}
+/* Other friends use their unmodified original sprite and a character-specific greeting motion. */
+.gesture-lua,.gesture-pipo,.gesture-mima{--limb-clip:polygon(0 0,0 0,0 0);--base-clip:inset(0)}
+.character-profile[open][data-character="lua"] .profile-character-art{animation:profile-pop .65s cubic-bezier(.15,.83,.28,1.1) both,bunny-hello 2.8s .7s ease-in-out infinite}
+.character-profile[open][data-character="mima"] .profile-character-art{animation:profile-pop .65s cubic-bezier(.15,.83,.28,1.1) both,turtle-hello 3s .7s ease-in-out infinite}
+.character-profile[open][data-character="pipo"] .profile-character-art{animation:profile-pop .65s cubic-bezier(.15,.83,.28,1.1) both,hedgehog-hello 2.8s .7s ease-in-out infinite}
+.character-profile[open][data-character="ari"] .profile-character-art{animation:profile-pop .65s cubic-bezier(.15,.83,.28,1.1) both,bird-hello 2s .7s ease-in-out infinite}
+.character-profile[open][data-character="miniluz"] .profile-character-art{animation:profile-pop .65s cubic-bezier(.15,.83,.28,1.1) both,bunny-hello 2.8s .7s ease-in-out infinite}
+@keyframes gesture-wave{0%,100%{transform:rotate(0)}18%,50%{transform:rotate(-13deg)}34%,66%{transform:rotate(13deg)}82%{transform:rotate(0)}}
+@keyframes bunny-hello{0%,12%,54%,100%{transform:translate(-50%,0)}26%,44%{transform:translate(-50%,-10%) scale(.98,1.04)}36%{transform:translate(-50%,0) scale(1.04,.96)}}
+@keyframes turtle-hello{0%,100%{transform:translate(-50%,0)}20%,55%{transform:translate(-50%,1%) rotate(5deg)}37%,72%{transform:translate(-50%,-2%) rotate(-4deg)}}
+@keyframes hedgehog-hello{0%,100%{transform:translate(-50%,0)}20%,60%{transform:translate(-50%,-3%) rotate(-7deg)}40%,80%{transform:translate(-50%,-3%) rotate(7deg)}}
+@keyframes bird-hello{0%,100%{transform:translate(-50%,0) rotate(-3deg)}50%{transform:translate(-50%,-12%) rotate(4deg)}}
+/* Keep the closed overlays from intercepting ANY normal link or button. */
+dialog:not([open]){display:none!important;pointer-events:none!important}
+.dialog-fallback[open]{display:block!important;position:fixed!important;z-index:10000;inset:0;max-height:calc(100vh - 24px);margin:auto;box-shadow:0 0 0 100vmax #173d35c9}
+.dialog-fallback-open{overflow:hidden}
+a.video-preview{cursor:pointer;display:block;text-decoration:none}
+.video-direct-link{margin-top:5px}
+:where(button,a,summary):focus-visible{outline:3px solid #0c7854;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.greet-now *, .gesture-limb, .character-profile[open] .profile-character-art{animation:none!important;transition:none!important}}
+/* The cards are already alive while waiting, but the greeting is most pronounced on touch. */
+@media(prefers-reduced-motion:no-preference){
+ #amigos .friend-human .portrait,#amigos .friend-animal .animal,#amigos .friend-miniluz img{animation:friend-idle 9s ease-in-out infinite;transform-origin:50% 80%}
+ #amigos .friend-human:nth-child(2) .portrait,#amigos .friend-animal:nth-child(2n) .animal{animation-delay:-2.7s}
+ #amigos .friend-human:nth-child(3) .portrait,#amigos .friend-animal:nth-child(3n) .animal{animation-delay:-5.5s}
+ #amigos .friend-miniluz img{animation-delay:-4s}
+ @media(hover:hover){#amigos .friend-human:hover .portrait,#amigos .friend-animal:hover .animal,#amigos .friend-miniluz:hover img{animation:card-greeting .65s ease-in-out both}}
+}
+@keyframes friend-idle{0%,74%,100%{transform:translateY(0) rotate(0)}82%{transform:translateY(-5%) rotate(-3deg)}90%{transform:translateY(-2%) rotate(3deg)}}

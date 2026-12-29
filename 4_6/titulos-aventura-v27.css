@@ -1,0 +1,240 @@
+/* Original glossy word sculptures. Existing title text remains available to
+   assistive technology, search and everyone if the artwork cannot load. */
+.title-pop {
+ --title-fill: #d29a00;
+ display: inline-block;
+ font-size: 1.99em;
+ font-weight: 900;
+ letter-spacing: .012em;
+ line-height: 1.05;
+ max-width: 100%;
+ vertical-align: baseline;
+ color: var(--title-fill);
+ background: none;
+ border: 0;
+ box-shadow: none;
+ padding: 0;
+ text-decoration: none;
+ text-shadow: none;
+ -webkit-text-stroke: 0;
+}
+.title-color-sun { --title-fill: #d69a00; }
+.title-color-leaf { --title-fill: #569f10; }
+.title-color-aqua { --title-fill: #048e92; }
+.title-color-coral { --title-fill: #de2479; }
+.title-color-violet { --title-fill: #8d47c4; }
+.title-color-orange { --title-fill: #d86105; }
+.title-pop.secret-emphasis { font-size: 2.10em; }
+.discover-world h2, .quest-heading h2, .section-heading h2, .family-copy h2 { line-height: 1.22; }
+/* Oversized glossy word art: allow a whole word to wrap naturally and preserve its ratio. */
+@supports (aspect-ratio: 1) {
+ .balloon-a-ready .balloon-a, .balloon-b-ready .balloon-b, .balloon-vida-ready .balloon-vida {
+  position: relative;
+  width: min(calc(var(--art-ratio) * .97em), 100%);
+  height: auto;
+  aspect-ratio: var(--art-ratio);
+  display: inline-block;
+  vertical-align: -.12em;
+  background-image: var(--art-sheet);
+  background-repeat: no-repeat;
+  background-size: var(--crop-size);
+  background-position: var(--crop-position);
+  filter: drop-shadow(0 .028em .035em rgba(65,35,18,.12));
+ }
+ .balloon-a-ready .balloon-a .balloon-label, .balloon-b-ready .balloon-b .balloon-label, .balloon-vida-ready .balloon-vida .balloon-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+ }
+}
+@media (max-width: 760px) {
+ .title-pop { font-size: 1.90em; }
+ .title-pop.secret-emphasis { font-size: 2.05em; }
+ .title-pop.long-emphasis { font-size: 1.86em; }
+}
+@media print, (forced-colors: active) {
+ .balloon-a-ready .balloon-a, .balloon-b-ready .balloon-b, .balloon-vida-ready .balloon-vida {
+  width: auto; height: auto; aspect-ratio: auto; background: none; filter: none; vertical-align: baseline;
+ }
+ .balloon-a-ready .balloon-a .balloon-label, .balloon-b-ready .balloon-b .balloon-label, .balloon-vida-ready .balloon-vida .balloon-label {
+  position: static; width: auto; height: auto; margin: 0; overflow: visible; clip-path: none; white-space: normal;
+ }
+}
+@media (forced-colors: active) { .title-pop { color: CanvasText; } }
+
+.balloon-word-mundo {
+ --art-sheet: url("assets/titulos-globo-a.png");
+ --art-ratio: 3.0622407;
+ --crop-size: 208.130081% 424.896266%;
+ --crop-position: 2.130326% 9.961686%;
+}
+
+.balloon-word-estrella {
+ --art-sheet: url("assets/titulos-globo-a.png");
+ --art-ratio: 3.2500000;
+ --crop-size: 207.287449% 449.122807%;
+ --crop-position: 98.113208% 11.180905%;
+}
+
+.balloon-word-miniluz {
+ --art-sheet: url("assets/titulos-globo-a.png");
+ --art-ratio: 3.3468468;
+ --crop-size: 206.729475% 461.261261%;
+ --crop-position: 1.513241% 50.498753%;
+}
+
+.balloon-word-secretas {
+ --art-sheet: url("assets/titulos-globo-a.png");
+ --art-ratio: 3.6473430;
+ --crop-size: 203.443709% 494.685990%;
+ --crop-position: 98.975672% 50.673195%;
+}
+
+.balloon-word-secretos {
+ --art-sheet: url("assets/titulos-globo-a.png");
+ --art-ratio: 3.6731707;
+ --crop-size: 203.984064% 499.512195%;
+ --crop-position: 1.404853% 88.644689%;
+}
+
+.balloon-word-poderes {
+ --art-sheet: url("assets/titulos-globo-a.png");
+ --art-ratio: 2.8339623;
+ --crop-size: 204.527297% 386.415094%;
+ --crop-position: 98.726115% 92.358366%;
+}
+
+.balloon-word-misterios {
+ --art-sheet: url("assets/titulos-globo-b.png");
+ --art-ratio: 3.3584071;
+ --crop-size: 202.371542% 453.097345%;
+ --crop-position: 0.900901% 11.779449%;
+}
+
+.balloon-word-bien {
+ --art-sheet: url("assets/titulos-globo-b.png");
+ --art-ratio: 2.2472325;
+ --crop-size: 252.216749% 377.859779%;
+ --crop-position: 92.556634% 9.296149%;
+}
+
+.balloon-word-exploradores {
+ --art-sheet: url("assets/titulos-globo-b.png");
+ --art-ratio: 3.5539906;
+ --crop-size: 202.906209% 480.751174%;
+ --crop-position: 1.026958% 52.157830%;
+}
+
+.balloon-word-vida {
+ --art-sheet: url("assets/titulos-globo-vida.png");
+ --art-ratio: 2.3284133;
+ --crop-size: 243.423138% 377.859779%;
+ --crop-position: 92.817680% 51.925631%;
+}
+
+.balloon-word-aventuras {
+ --art-sheet: url("assets/titulos-globo-b.png");
+ --art-ratio: 3.5560748;
+ --crop-size: 201.839685% 478.504673%;
+ --crop-position: 0.645161% 91.975309%;
+}
+
+.balloon-word-colorear {
+ --art-sheet: url("assets/titulos-globo-b.png");
+ --art-ratio: 3.3733333;
+ --crop-size: 202.371542% 455.111111%;
+ --crop-position: 99.356499% 91.864831%;
+}
+
+/* Secretas: original inflated sculpture, recolored only for this word. */
+.balloon-word-secretas { --title-fill: #008fa9; }
+@media screen and (forced-colors: none) {
+ @supports (aspect-ratio: 1) {
+  .balloon-a-ready .balloon-word-secretas {
+   filter: hue-rotate(218deg) saturate(1.08) brightness(1.23) drop-shadow(0 .028em .035em rgba(65,35,18,.12));
+  }
+ }
+}
+
+/* Exploradores: deep navy version of the original glossy word. */
+.title-pop.title-color-navy { --title-fill: #143975; }
+@media screen and (forced-colors: none) {
+ @supports (aspect-ratio: 1) {
+  .balloon-b-ready .balloon-word-exploradores {
+   filter: hue-rotate(149deg) saturate(2.15) brightness(.53) contrast(1.4) drop-shadow(0 .028em .035em rgba(65,35,18,.12));
+  }
+ }
+}
+
+/* Luminous lemon-yellow and intense navy, preserving the original inflated lettering. */
+.title-pop.title-color-bright-sun { --title-fill: #e8bc00; }
+.balloon-word-secretos { --title-fill: #0c2b79; }
+@media screen and (forced-colors: none) {
+ @supports (aspect-ratio: 1) {
+  .balloon-a-ready .balloon-word-estrella {
+   filter: hue-rotate(11deg) saturate(1.12) brightness(1.14) drop-shadow(0 .028em .035em rgba(65,35,18,.12));
+  }
+  .balloon-a-ready .balloon-word-secretos {
+   filter: hue-rotate(185deg) saturate(1.5) brightness(.53) contrast(1.2) drop-shadow(0 .028em .035em rgba(65,35,18,.12));
+   filter: url(#title-secretos-navy) drop-shadow(0 .028em .035em rgba(65,35,18,.12));
+  }
+ }
+}
+
+/* The complete gang at the close: taller characters behind the six friends. */
+.closing .closing-characters {
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ gap: 0;
+ max-width: 860px;
+ margin: 0 auto 12px;
+}
+.closing .closing-humans {
+ display: flex;
+ justify-content: center;
+ align-items: flex-end;
+ gap: clamp(4px,1.3vw,16px);
+ width: min(100%, 390px);
+}
+.closing .closing-humans .human {
+ display: block;
+ width: min(30%, 122px);
+ aspect-ratio: 1 / 2;
+ filter: drop-shadow(0 5px 3px #294f2d20);
+ flex: 0 0 auto;
+}
+.closing .closing-humans .madrina { width: min(34%, 138px); }
+.closing .closing-animals {
+ width: 100%;
+ display: grid;
+ grid-template-columns: repeat(6,minmax(0,1fr));
+ gap: clamp(4px,1.1vw,12px);
+ align-items: end;
+ margin-top: -12px;
+}
+.closing .closing-animals .animal {
+ width: 100%;
+ height: auto;
+ aspect-ratio: 1;
+ filter: drop-shadow(0 4px 3px #294f2d20);
+}
+@media (max-width: 620px) {
+ .closing .closing-humans { width: min(100%, 320px); }
+ .closing .closing-animals { max-width: 420px; grid-template-columns: repeat(3,minmax(0,1fr)); margin-top: -5px; gap: 4px 7px; }
+}
+
+/* Same sunny yellow as estrella, with the original 3D shine on vida. */
+@media screen and (forced-colors: none) {
+ @supports (aspect-ratio: 1) {
+  .balloon-vida-ready .balloon-word-vida {
+   filter: hue-rotate(94deg) saturate(1.4) brightness(2) drop-shadow(0 .028em .035em rgba(65,35,18,.12));
+   filter: url(#title-vida-lemon) drop-shadow(0 .028em .035em rgba(65,35,18,.12));
+  }
+ }
+}
